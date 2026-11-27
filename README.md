@@ -1,58 +1,35 @@
-# mae0552-apresentacao
+# MAE0552 — Letras de Música Brasileiras via Teoria da Informação
 
-Data analysis project using the **Conjunto de Dados de Séries Temporais de Músicas Brasileiras** dataset from Zenodo.
+Projeto da disciplina **MAE0552 — Introdução à Teoria da Informação (IME-USP)** investigando a pergunta:
 
-## Dataset
+> **Letras de música estão ficando mais repetitivas? (versão brasileira)**
 
-Source: [Zenodo Record 12733931](https://zenodo.org/records/12733931?preview_file=gpt_result.zip)
+## Estrutura do Repositório
 
-The record contains:
-- `musicas_perifericas.csv` — Brazilian songs metadata, Spotify audio features, and lyrics.
-- `musicas_perifericas_emocoes.csv` — Emotion scores (Raiva, Medo, Alegria, Tristeza, Surpresa) from BERT and GPT.
-- `treino_avaliacao.csv` — Training and evaluation dataset with processed lyrics, emotions, and genre.
-- `gpt_result.zip` — Raw GPT output files per song.
+- `data/vagalume/` *(ignorado pelo Git)* — Dataset do Kaggle **Song lyrics from 79 musical genres** (raspado do portal Vagalume por Anderson Neisse):
+  - `artists-data.csv` (4.168 artistas, gêneros e popularidade)
+  - `lyrics-data.csv` (379.931 letras completas originais e idioma detectado)
+- `ref/` — Notas de aula e slides de referência da disciplina (Prof. E. J. Neves, IME-USP).
+- `analysis.ipynb` — Pipeline completo de auditoria, limpeza (`156.210` músicas em português de `2.348` artistas), análises estatísticas e geração das 7 figuras vetoriais em `slides/figs/`.
+- `slides/slides.tex` e `slides/slides.pdf` — Apresentação Beamer 16:9 (20 slides, 7 apresentadores, 18–20 min).
+- `slides/roteiro.md` — Roteiro de fala slide a slide para a equipe.
 
-### How to Download the Dataset
+## Como Reproduzir
 
-The `data/` directory is ignored by Git (`.gitignore`). To download the dataset locally:
-
-#### Option A: Manual Download
-1. Visit [https://zenodo.org/records/12733931?preview_file=gpt_result.zip](https://zenodo.org/records/12733931?preview_file=gpt_result.zip).
-2. Download the files (`musicas_perifericas.csv`, `musicas_perifericas_emocoes.csv`, `treino_avaliacao.csv`, and `gpt_result.zip`).
-3. Place them inside a `data/` folder in the project root (and optionally extract `gpt_result.zip` into `data/gpt_result/`).
-
-#### Option B: Download via PowerShell
-Run the following command from the project root:
-
-```powershell
-$record = Invoke-RestMethod -Uri "https://zenodo.org/api/records/12733931"
-New-Item -ItemType Directory -Force -Path "data" | Out-Null
-foreach ($file in $record.files) {
-    $out = Join-Path "data" $file.key
-    Write-Host "Downloading $($file.key)..."
-    Invoke-WebRequest -Uri $file.links.self -OutFile $out
-}
-```
-
-To extract `gpt_result.zip` cleanly on Windows (handling UTF-8 filenames):
-```powershell
-.\.venv\Scripts\python.exe -c "import zipfile, os, re, shutil; z=zipfile.ZipFile('data/gpt_result.zip'); [shutil.copyfileobj(z.open(i), open(os.path.join('data/gpt_result', re.sub(r'[<>:\"|?*]', '_', i.filename)), 'wb')) for i in z.infolist() if not i.filename.startswith('__MACOSX') and not i.is_dir() and not os.makedirs(os.path.dirname(os.path.join('data/gpt_result', re.sub(r'[<>:\"|?*]', '_', i.filename))), exist_ok=True)]"
-```
-
-## Environment Setup
-
-1. Create and activate the virtual environment:
+1. **Ambiente Python (`.venv`):**
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
+   pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel
    ```
-
-2. Install the analysis dependencies:
+2. **Baixar o dataset do Vagalume (Kaggle)** e colocar `artists-data.csv` e `lyrics-data.csv` em `data/vagalume/`.
+3. **Executar o notebook e gerar as figuras:**
    ```powershell
-   pip install jupyterlab ipykernel pandas matplotlib seaborn
+   .\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
    ```
-
-3. Launch Jupyter:
+4. **Compilar os slides Beamer (2 passadas para referências/total de páginas):**
    ```powershell
-   jupyter lab analysis.ipynb
+   cd slides
+   pdflatex -interaction=nonstopmode slides.tex
+   pdflatex -interaction=nonstopmode slides.tex
    ```

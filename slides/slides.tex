@@ -1,0 +1,748 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% --- Paleta Acadêmica (inspirada no handout de MAE0552) ---
+\definecolor{NavyUSP}{HTML}{1B365D}
+\definecolor{BlueUSP}{HTML}{2B5B84}
+\definecolor{AmberAccent}{HTML}{C87A19}
+\definecolor{AmberBg}{HTML}{FFF7EB}
+\definecolor{GreenIntuition}{HTML}{1E6B52}
+\definecolor{GreenBg}{HTML}{EEF7F3}
+\definecolor{RedAlert}{HTML}{B23A48}
+\definecolor{LightSlate}{HTML}{F2F5F9}
+\definecolor{TextDark}{HTML}{1F2933}
+
+% --- Tema e Customização Beamer ---
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamercolor{normal text}{fg=TextDark}
+\setbeamercolor{structure}{fg=NavyUSP}
+\setbeamercolor{frametitle}{fg=white,bg=NavyUSP}
+\setbeamercolor{title}{fg=NavyUSP}
+\setbeamercolor{subtitle}{fg=BlueUSP}
+\setbeamercolor{author}{fg=TextDark}
+\setbeamercolor{institute}{fg=BlueUSP}
+\setbeamercolor{date}{fg=TextDark}
+
+\setbeamercolor{block title}{fg=white,bg=NavyUSP}
+\setbeamercolor{block body}{fg=TextDark,bg=LightSlate}
+\setbeamercolor{block title example}{fg=white,bg=GreenIntuition}
+\setbeamercolor{block body example}{fg=TextDark,bg=GreenBg}
+\setbeamercolor{block title alerted}{fg=white,bg=RedAlert}
+\setbeamercolor{block body alerted}{fg=TextDark,bg=AmberBg}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\color{NavyUSP}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{BlueUSP}\tiny$\bullet$}
+
+\setbeamertemplate{frametitle}{
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.3ex,dp=0.9ex,leftskip=0.8em,rightskip=0.8em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+    \hfill{\scriptsize\color{white!80}\insertsectionhead}
+  \end{beamercolorbox}
+}
+
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.2ex,dp=1ex,leftskip=1em]{author in head/foot}%
+      \scriptsize\color{NavyUSP!75} MAE0552 --- Teoria da Informação (IME-USP) \quad|\quad Repetitividade na Música Brasileira
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.2ex,dp=1ex,right,rightskip=1em]{date in head/foot}%
+      \scriptsize\color{NavyUSP}\textbf{\insertframenumber{} / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }
+}
+
+% Caixa-guia obrigatória "Como usamos a teoria aqui" (Regra 2)
+\newcommand{\guidebox}[1]{%
+  \begin{tikzpicture}
+    \node[draw=AmberAccent, fill=AmberBg, rounded corners=3pt, line width=0.8pt,
+          text width=0.93\textwidth, inner sep=4.5pt, align=left, font=\footnotesize]
+      {\textcolor{AmberAccent}{\textbf{Como usamos a teoria aqui:}} #1};
+  \end{tikzpicture}\par\vspace{0.25em}
+}
+
+% --- Metadados da Capa ---
+\title[Letras Brasileiras via Teoria da Informação]{Letras de música estão ficando mais repetitivas?\\{\large Uma análise brasileira via Teoria da Informação}}
+\subtitle{MAE0552 --- Introdução à Teoria da Informação}
+\author[Equipe MAE0552]{%
+  Fernando Gouveia Lima \quad$\cdot$\quad Francisco Nassif Membrive \quad$\cdot$\quad Gabriel Haruo Hanai Takeuchi\\
+  Gabriela Victor \quad$\cdot$\quad Octavio Gomes Carneiro \quad$\cdot$\quad Pedro Custodio Bonifacio \quad$\cdot$\quad Ulisses Paixao Cordeiro
+}
+\institute{Instituto de Matemática e Estatística --- Universidade de São Paulo (IME-USP)}
+\date{Novembro de 2026}
+
+\begin{document}
+
+% ==============================================================================
+% === PESSOA 1: Fernando Gouveia Lima (2m30) — Slides 1 a 3 ====================
+% ==============================================================================
+
+\section{Introdução}
+
+% --- SLIDE 1 ---
+% ROTEIRO DE FALA (Pessoa 1 - Fernando):
+% "Boa noite a todos! Somos o grupo de MAE0552 e hoje vamos investigar uma pergunta curiosa usando ferramentas de Teoria da Informação: será que as letras das músicas brasileiras estão ficando mais repetitivas? Nossa equipe tem 7 pessoas e dividimos a apresentação em dados, fundamentos teóricos e 4 perguntas empíricas."
+\begin{frame}[plain]
+  \vspace{0.4cm}
+  \begin{center}
+    {\color{NavyUSP}\rule{0.92\textwidth}{1.5pt}}\vspace{0.4cm}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\par\vspace{0.25cm}
+    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle}\par\vspace{0.35cm}
+    {\color{AmberAccent}\rule{0.35\textwidth}{1.2pt}}\par\vspace{0.4cm}
+    {\small\insertauthor}\par\vspace{0.35cm}
+    {\footnotesize\color{BlueUSP}\insertinstitute}\par\vspace{0.15cm}
+    {\footnotesize\color{TextDark!75}\insertdate}
+    \vspace{0.35cm}\\
+    {\color{NavyUSP}\rule{0.92\textwidth}{1.5pt}}
+  \end{center}
+\end{frame}
+
+% --- SLIDE 2 ---
+% ROTEIRO DE FALA (Pessoa 1 - Fernando):
+% "Nossa inspiração veio do estudo famoso de Colin Morris (2017) com 15 mil músicas da Billboard americana: usando o algoritmo Lempel-Ziv, ele mostrou que letras de 2014 ficaram 22% mais compressíveis do que as de 1960. A intuição é simples: quando você compacta uma música num arquivo .zip, quanto mais refrão e repetição ela tem, menor fica o arquivo final."
+\begin{frame}{Motivação: Do Estudo de Colin Morris ao Cenário Brasileiro}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{O estudo original (Colin Morris, 2017)}
+        \begin{itemize}
+          \item Analisou \textbf{15.000 músicas} da \textit{Billboard Hot 100} (1958--2017).
+          \item Aplicou o algoritmo de compressão \textbf{Lempel-Ziv} às letras.
+          \item Resultado: letras de 2014 ficaram cerca de \textbf{22\% mais compressíveis} que as de 1960.
+        \end{itemize}
+      \end{block}
+      \vspace{0.25em}
+      \begin{exampleblock}{Intuição: Como um arquivo \texttt{.zip} mede repetitividade?}
+        Se uma letra repete o mesmo refrão várias vezes, o compressor não reescreve tudo: ele cria um atalho (``copie o trecho anterior''). Logo, \textbf{quanto mais repetitiva a letra, mais o arquivo encolhe}.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{tikzpicture}
+        \node[draw=NavyUSP, fill=LightSlate, rounded corners=4pt, text width=0.90\textwidth, inner sep=7pt] (box) {
+          \centering\textbf{\color{NavyUSP}Exemplo Visual de Compressão}\\[0.5em]
+          \raggedright\footnotesize
+          \textbf{Letra original (100\%):}\\
+          \texttt{Olha a onda, olha a onda,}\\
+          \texttt{olha a onda, olha a onda!}\\[0.5em]
+          {\color{AmberAccent}\textbf{$\Downarrow$ Lempel-Ziv (\texttt{zlib}) $\Downarrow$}}\\[0.4em]
+          \textbf{Versão comprimida ($\approx$45\%):}\\
+          \texttt{Olha a onda, }\textcolor{RedAlert}{\textbf{$\langle$repita 3x$\rangle$}}\texttt{!}\\[0.6em]
+          \scriptsize\color{GreenIntuition}
+          $\Rightarrow$ \textbf{Alta economia} = alta redundância e previsibilidade!
+        };
+      \end{tikzpicture}
+      \vspace{0.3em}
+      \begin{center}
+        \footnotesize\textbf{Nossa pergunta:} O mesmo padrão aparece na música brasileira --- do Funk Carioca à MPB?
+      \end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 3 ---
+% ROTEIRO DE FALA (Pessoa 1 - Fernando):
+% "Para responder a isso com rigor matemático, estruturamos 4 perguntas empíricas em português, cada uma pareada com uma ferramenta da disciplina: taxa de compressão LZ para gêneros e gerações, entropia de Shannon, Huffman e divergência KL para bits por palavra, e a distância NCD para agrupar artistas sem informar o gênero. Passo agora a palavra ao Francisco, que vai mostrar o dataset."
+\begin{frame}{As 4 Perguntas da Versão Brasileira e Suas Ferramentas}
+  \vspace{0.15cm}
+  \renewcommand{\arraystretch}{1.45}
+  \begin{table}
+    \centering\footnotesize
+    \begin{tabular}{p{0.05\textwidth} p{0.42\textwidth} p{0.41\textwidth}}
+      \toprule
+      \textbf{\#} & \textbf{Pergunta Empírica} & \textbf{Ferramenta de Teoria da Informação} \\
+      \midrule
+      \rowcolor{LightSlate}
+      \textbf{P1} & Sertanejo, Funk, MPB ou Gospel: qual gênero é mais compressível (repetitivo)? & \textbf{Taxa de compressão Lempel-Ziv} ($R_c$ via \texttt{zlib}), com controle por tamanho da letra. \\
+      \textbf{P2} & A MPB clássica dos anos 70 é menos repetitiva que o Pop/Funk/Sertanejo atual? & \textbf{Comparação geracional via LZ} ($R_c$) + teste não paramétrico de Mann-Whitney. \\
+      \rowcolor{LightSlate}
+      \textbf{P3} & Quantos bits/palavra cada gênero precisa e quanto custa errar o modelo? & \textbf{Entropia} $H(P)$, \textbf{Huffman} $L^*$, entropia condicional e \textbf{Divergência KL} $D(P\|Q)$. \\
+      \textbf{P4} & O compressor agrupa artistas por gênero sem ler os rótulos? & \textbf{Distância Normalizada de Compressão (NCD)} + dendrograma hierárquico. \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.25cm}
+  \begin{center}
+    \small\color{BlueUSP}\textbf{Base de dados:} 156.210 letras limpas em português de 2.348 artistas brasileiros (Vagalume / Kaggle).
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 2: Francisco Nassif Membrive (2m30) — Slides 4 a 6 ================
+% ==============================================================================
+
+\section{Dataset e Limpeza}
+
+% --- SLIDE 4 ---
+% ROTEIRO DE FALA (Pessoa 2 - Francisco):
+% "Obrigado, Fernando! Os dados vieram do portal brasileiro Vagalume via Kaggle, divididos em duas tabelas: artists-data.csv com 4.168 artistas e seus gêneros, e lyrics-data.csv com quase 380 mil letras originais completas, mantendo acentos e quebras de linha. A chave que liga as duas tabelas é o link do artista."
+\begin{frame}{O Dataset Vagalume: Origem e Estrutura Relacional}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Fonte Pública (Kaggle / Vagalume)}
+        \begin{itemize}
+          \item \textbf{Origem:} \textit{Song lyrics from 79 musical genres} (raspado de \texttt{vagalume.com.br}).
+          \item \textbf{\texttt{artists-data.csv}:} 4.168 artistas, popularidade e lista de gêneros (separados por ``\texttt{;}'').
+          \item \textbf{\texttt{lyrics-data.csv}:} 379.931 letras \textbf{completas} (com acentos, versos e repetições intactos) + idioma detectado.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \vspace{0.2em}
+      \begin{tikzpicture}[node distance=0.85cm, >=Stealth]
+        \node[draw=NavyUSP, fill=LightSlate, rounded corners=4pt, text width=0.92\textwidth, inner sep=6pt, font=\footnotesize] (art) {
+          \textbf{\color{NavyUSP}artists-data.csv} (4.168 linhas)\\
+          \texttt{Artist}, \texttt{Genres} (\textit{ex.: Pop; Axé}), \texttt{Popularity}, \textcolor{RedAlert}{\textbf{\texttt{Link}}}
+        };
+        \node[draw=GreenIntuition, fill=GreenBg, rounded corners=4pt, text width=0.92\textwidth, inner sep=6pt, font=\footnotesize, below=0.75cm of art] (lyr) {
+          \textbf{\color{GreenIntuition}lyrics-data.csv} (379.931 linhas)\\
+          \textcolor{RedAlert}{\textbf{\texttt{ALink}}}, \texttt{SName}, \texttt{Lyric}, \texttt{language}
+        };
+        \draw[<->, thick, AmberAccent] (art.south) -- node[right, font=\scriptsize, color=AmberAccent]{\textbf{Inner Join:} \texttt{ALink == Link}} (lyr.north);
+      \end{tikzpicture}
+      \vspace{0.4em}
+      \begin{exampleblock}{Transparência estrutural}
+        O gênero no Vagalume é um rótulo do \textbf{artista}, não da faixa isolada. Adotamos o \textbf{gênero principal} (\texttt{PrimaryGenre}) como primeiro item da lista.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 5 ---
+% ROTEIRO DE FALA (Pessoa 2 - Francisco):
+% "Antes de rodar qualquer fórmula, precisamos evitar 3 armadilhas reais dos dados. Primeiro, mais da metade da base está em inglês (191 mil faixas), o que distorceria nossa entropia do português. Segundo, precisamos preservar acentos e repetições, tirando só tags técnicas como '[Refrão]'. Terceiro, músicas curtíssimas sofrem com o cabeçalho fixo do zlib, parecendo artificiosamente incompressíveis."
+\begin{frame}{Por Que Precisamos Limpar Antes de Medir Informação?}
+  \vspace{0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{1. Mistura de idiomas}
+        \footnotesize
+        \textbf{Problema:} 191.814 faixas da base bruta estão em inglês (e outras em espanhol).\\
+        \vspace{0.3em}
+        \textbf{Impacto:} Misturar línguas infla artificialmente o vocabulário e a entropia $H(X)$.\\
+        \vspace{0.3em}
+        \textbf{Solução:} Filtrar apenas \texttt{language == 'pt'}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{2. Rótulos técnicos vs. texto}
+        \footnotesize
+        \textbf{Problema:} Muitas letras contêm marcações como \texttt{[Refrão]} ou \texttt{[Instrumental]}.\\
+        \vspace{0.3em}
+        \textbf{Cuidado:} Remover tags sem apagar versos repetidos nem acentos do português.\\
+        \vspace{0.3em}
+        \textbf{Solução:} Limpeza leve via regex preservando integralmente a letra cantada.
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{3. Overhead fixo do \texttt{zlib}}
+        \footnotesize
+        \textbf{Problema:} O formato \texttt{zlib} tem cabeçalho/rodapé fixo ($\approx$11 bytes) + tabela inicial.\\
+        \vspace{0.3em}
+        \textbf{Impacto:} Em textos minúsculos ($<30$ palavras), $C(x)$ pode ficar até maior que $|x|$!\\
+        \vspace{0.3em}
+        \textbf{Solução:} Exigir $\ge 30$ palavras e $\ge 150$ caracteres.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.35em}
+  \begin{exampleblock}{Regra de ouro da preparação}
+    Limpamos \textbf{ruído técnico}, nunca conteúdo lírico: se uma música repete o refrão 8 vezes, todas as 8 repetições permanecem na base.
+  \end{exampleblock}
+\end{frame}
+
+% --- SLIDE 6 ---
+% ROTEIRO DE FALA (Pessoa 2 - Francisco):
+% "Aqui está o funil exato da limpeza no nosso notebook: saímos de 379.931 letras brutas, removemos 77 nulos e 38 duplicatas, filtramos 157.392 letras em português, cruzamos com os artistas e aplicamos o corte mínimo de 30 palavras, chegando a 156.210 músicas limpas de 2.348 artistas. Passo agora para o Gabriel explicar a teoria."
+\begin{frame}{Pipeline de Limpeza --- O Funil Exato dos Dados}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.61\textwidth}
+      \renewcommand{\arraystretch}{1.35}
+      \begin{table}
+        \centering\footnotesize
+        \begin{tabular}{l r r}
+          \toprule
+          \textbf{Etapa do Pipeline} & \textbf{Músicas} & \textbf{Artistas} \\
+          \midrule
+          1. Base bruta (\texttt{lyrics-data.csv}) & 379.931 & 4.168 \\
+          \rowcolor{LightSlate}
+          2. Remoção de nulos e duplicatas (\texttt{SLink}) & 379.831 & 4.163 \\
+          3. Filtro de idioma (\texttt{language == 'pt'}) & 157.392 & --- \\
+          \rowcolor{LightSlate}
+          4. \textit{Inner join} (\texttt{ALink == Link}) & 156.940 & 2.366 \\
+          5. Limpeza de \texttt{[tags]} e filtro $\ge 30$ palavras & \textbf{156.210} & \textbf{2.348} \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      \vspace{0.25em}
+      \begin{exampleblock}{Resultado final da curadoria}
+        \footnotesize 71 gêneros principais em português (apenas 730 faixas curtas/instrumentais descartadas após o \textit{join}).
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{block}{Maiores gêneros (base limpa)}
+        \footnotesize
+        \begin{tabular}{lr}
+          \textbf{Gênero} & \textbf{Faixas} \\
+          \midrule
+          Gospel/Religioso & 31.030 \\
+          Sertanejo & 24.226 \\
+          Romântico & 14.414 \\
+          MPB & 12.711 \\
+          Forró & 10.664 \\
+          Samba & 7.405 \\
+          Pop/Rock & 5.593 \\
+          Pagode & 4.241 \\
+          Rock & 4.007 \\
+          Funk Carioca & 3.979 \\
+          Axé & 3.662 \\
+          Rap & 3.378 \\
+          Pop & 3.294 \\
+        \end{tabular}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 3: Gabriel Haruo Hanai Takeuchi (3m00) — Slides 7 a 9 =============
+% ==============================================================================
+
+\section{Fundamentos Teóricos}
+
+% --- SLIDE 7 ---
+% ROTEIRO DE FALA (Pessoa 3 - Gabriel):
+% "Obrigado, Francisco! Vamos traduzir os conceitos da matéria para quem nunca viu Teoria da Informação. Começando pela Entropia de Shannon: a fórmula mede a surpresa média de uma palavra. Em português claro, é o número médio de perguntas sim/não necessárias para adivinhar a próxima palavra. Vejam o mini-exemplo: em 'amor amor amor amor', H é 0 bits porque não há surpresa; já em 'sol mar lua céu', cada palavra tem chance 1/4, então H = 2 bits."
+\begin{frame}{Fundamentos (1/3): Surpresa e Entropia de Shannon}
+  \begin{block}{1. Fórmula Matemática (Notas de Aula --- Neves, IME-USP)}
+    Para uma fonte discreta com distribuição de probabilidade $p(x)$ sobre o vocabulário:
+    \[
+      s(x) = -\log_2 p(x) \quad\text{(surpresa em bits)} \qquad\qquad H(X) = -\sum_{x} p(x)\log_2 p(x) \quad\text{(entropia)}
+    \]
+  \end{block}
+  \vspace{0.15em}
+  \begin{exampleblock}{2. Em Português Claro (``Intuição'')}
+    \textbf{Entropia $H(X)$} é a \textbf{surpresa média por palavra}: o número mínimo de bits (perguntas sim/não) para identificar cada palavra sorteada de forma independente (\textit{i.i.d.}).
+  \end{exampleblock}
+  \vspace{0.15em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{3a. Mini-exemplo: Repetição total}
+        \footnotesize
+        Letra: \textbf{``amor amor amor amor''}\\
+        $p(\text{amor}) = 1 \implies H = -1\log_2(1) = \mathbf{0\text{ bits/palavra}}$\\
+        \textit{Zero surpresa: você já sabe a próxima palavra!}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{3b. Mini-exemplo: Máxima variedade}
+        \footnotesize
+        Letra: \textbf{``sol mar lua céu''}\\
+        $p = \frac{1}{4}$ cada $\implies H = -4\cdot\frac{1}{4}\log_2\!\frac{1}{4} = \mathbf{2\text{ bits/palavra}}$\\
+        \textit{Máxima incerteza para 4 palavras: 2 perguntas sim/não.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 8 ---
+% ROTEIRO DE FALA (Pessoa 3 - Gabriel):
+% "Mas como transformamos isso em compressão real? O teorema de Huffman diz que códigos por palavra chegam a menos de 1 bit da entropia H, mas tratam cada palavra isoladamente, ignorando a ordem. Já o algoritmo Lempel-Ziv, usado no .zip e no zlib, lê o texto com memória: quando o refrão 'cai cai cai pra cá' volta, ele cria um ponteiro 'volte 19 caracteres e copie 19', convergindo para a taxa de entropia real do texto."
+\begin{frame}{Fundamentos (2/3): Huffman vs. Lempel-Ziv (\texttt{zlib})}
+  \begin{block}{1. Teorema da Codificação de Fonte e Taxa de Entropia}
+    \[
+      \underbrace{H(X) \le L^* < H(X) + 1}_{\text{Huffman (palavra por palavra, i.i.d.)}} \qquad\text{vs.}\qquad \underbrace{\mathcal{H}(\mathcal{X}) = \lim_{n\to\infty}\frac{1}{n}H(X_1,\dots,X_n)}_{\text{Taxa de entropia (com memória / ordem)}}
+    \]
+  \end{block}
+  \vspace{0.15em}
+  \begin{exampleblock}{2. Em Português Claro (``Intuição'')}
+    \textbf{Huffman} dá códigos curtos às palavras mais comuns, mas esquece a ordem. \textbf{Lempel-Ziv (\texttt{zlib})} aprende blocos e refrões no caminho (compressor universal) e encolhe até o limite real $\mathcal{H}(\mathcal{X})$.
+  \end{exampleblock}
+  \vspace{0.15em}
+  \begin{exampleblock}{3. Mini-exemplo na tela: \texttt{``cai cai cai pra cá | cai cai cai pra cá''}}
+    \footnotesize
+    \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+        \textbf{Huffman (sem memória / \textit{i.i.d.}):}\\
+        Troca \texttt{cai} $\to$ \texttt{0}, \texttt{pra} $\to$ \texttt{10}, \texttt{cá} $\to$ \texttt{11}.\\
+        Na 2ª metade, transmite tudo de novo: \texttt{0 0 0 10 11}.\\
+        \textit{Não percebe que a frase inteira voltou!}
+      \end{column}
+      \begin{column}{0.51\textwidth}
+        \textbf{Lempel-Ziv / \texttt{zlib} (com memória):}\\
+        Lê a 1ª parte e guarda na janela deslizante (32 KB).\\
+        Na 2ª parte, troca o bloco inteiro por \textbf{um ponteiro}:\\
+        \textcolor{RedAlert}{\textbf{$\langle$volte 19 chars, copie 19$\rangle$}} $\implies$ economia extra de refrão!
+      \end{column}
+    \end{columns}
+  \end{exampleblock}
+\end{frame}
+
+% --- SLIDE 9 ---
+% ROTEIRO DE FALA (Pessoa 3 - Gabriel):
+% "Para comparar estilos entre gêneros e artistas, usamos duas métricas. A Divergência KL é o 'pedágio em bits extras' pago ao comprimir o gênero P usando o dicionário errado Q — e atenção, ela é assimétrica! Já a NCD compara dois textos comprimindo-os juntos versus separados: se os textos têm o mesmo estilo, C(xy) quase não cresce e NCD vai a zero; se não têm nada em comum, NCD vai a 1. Passo a palavra para a Gabriela."
+\begin{frame}{Fundamentos (3/3): Divergência KL e Distância NCD}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{1a. Divergência KL ($P$ codificado via $Q$)}
+        \footnotesize
+        \[
+          \begin{aligned}
+            H(P, Q) &= H(P) + D(P \| Q),\\
+            D(P \| Q) &= \sum_x P(x)\log_2\!\frac{P(x)}{Q(x)} \ge 0
+          \end{aligned}
+        \]
+      \end{block}
+      \begin{exampleblock}{2a. Intuição + Mini-exemplo assimétrico}
+        \footnotesize
+        \textbf{Intuição:} ``Pedágio em bits extras por usar o dicionário errado.'' \textbf{Alerta:} $D(P \| Q) \neq D(Q \| P)$!\\[0.3em]
+        \centering
+        \begin{tabular}{lccc}
+          \toprule
+          \textbf{Modelo} & $p(\text{amor})$ & $p(\text{mar})$ & $p(\text{dj})$ \\
+          \midrule
+          $P$ (MPB) & 0,50 & 0,49 & 0,01 \\
+          $Q$ (Funk) & 0,20 & 0,01 & 0,79 \\
+          \bottomrule
+        \end{tabular}\\[0.25em]
+        \raggedright
+        $D(P \| Q) = \mathbf{3{,}35}$ bits $\neq D(Q \| P) = \mathbf{4{,}66}$ bits!
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{1b. Distância Normalizada de Compressão}
+        \footnotesize
+        \[
+          \text{NCD}(x, y) = \frac{C(xy) - \min\big(C(x), C(y)\big)}{\max\big(C(x), C(y)\big)} \in [0, 1]
+        \]
+      \end{block}
+      \begin{exampleblock}{2b. Intuição + Dois casos extremos}
+        \footnotesize
+        \textbf{Intuição:} Mede quanto comprimir dois textos juntos economiza em relação a comprimi-los separados.\\[0.4em]
+        \begin{itemize}
+          \item \textbf{Mesmo estilo ($x = y$):} o dicionário de $x$ já conhece $x \implies C(xx) \approx C(x) \implies \mathbf{\text{NCD} \approx 0}$.
+          \item \textbf{Sem padrão comum:} o compressor não reaproveita nada $\implies C(xy) \approx C(x)+C(y) \implies \mathbf{\text{NCD} \approx 1}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 4: Gabriela Victor (2m30) — Slides 10 a 12 ========================
+% ==============================================================================
+
+\section{Pergunta 1: Gêneros Brasileiros}
+
+% --- SLIDE 10 ---
+% ROTEIRO DE FALA (Pessoa 4 - Gabriela):
+% "Obrigada, Gabriel! Vamos agora aos dados reais do Vagalume para responder à Pergunta 1: qual gênero brasileiro é mais compressível? Aplicando zlib em cada uma das 156 mil músicas, o Funk Carioca lidera com mediana de 57,3%, seguido por Pop e Rap. Já Sertanejo e Gospel ficam na casa dos 46%, e MPB, Samba e Pagode são os menos repetitivos, entre 43,8% e 45,8%."
+\begin{frame}{Pergunta 1: Qual Gênero Brasileiro é Mais Compressível?}
+  \guidebox{Medida usada: $R_c(x) = 1 - \frac{C_{\text{zlib}}(x)}{|x|}$ via Lempel-Ziv (\texttt{zlib}, nível 9). \textbf{Como ler:} quanto maior o \%, mais trechos e refrões o compressor reaproveitou.}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.67\textwidth}
+      \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figs/fig1_comp_genero.pdf}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{Destaques nas Medianas}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Funk Carioca:} \textbf{57,3\%} (líder em repetição/refrões)
+          \item \textbf{Pop / Rap:} 54,5\% e 52,6\%
+          \item \textbf{Sertanejo:} 46,3\%
+          \item \textbf{Gospel/Religioso:} 46,2\%
+          \item \textbf{MPB:} 45,8\%
+          \item \textbf{Samba / Pagode:} 43,9\% e 43,8\%
+        \end{itemize}
+      \end{block}
+      \vspace{0.2em}
+      {\scriptsize\color{BlueUSP}Diferença entre extremos (Funk vs. Pagode): \textbf{+13,5 pontos percentuais}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 11 ---
+% ROTEIRO DE FALA (Pessoa 4 - Gabriela):
+% "Um estatístico atento logo perguntaria: será que o Funk ou o Rap só comprimem mais porque as letras têm tamanhos diferentes? Letras maiores dão mais histórico para o zlib! Testamos isso controlando pelo número de palavras. Mesmo fixando apenas músicas entre 100 e 250 palavras, as curvas permanecem separadas e o teste de Kruskal-Wallis dá p menor que 10 elevado a menos 100."
+\begin{frame}{Cuidado Estatístico: Controle por Tamanho da Letra}
+  \begin{exampleblock}{Por que controlar o tamanho da letra?}
+    \footnotesize
+    Letras mais longas oferecem mais histórico na janela do \texttt{zlib} e tendem a ter maior $R_c$. Ao comparar dentro da \textbf{mesma faixa de comprimento (100--250 palavras, $n = 76.553$)}, isolamos a repetitividade estrutural do tamanho do texto.
+  \end{exampleblock}
+  \vspace{0.15em}
+  \begin{center}
+    \includegraphics[width=0.90\textwidth,height=0.50\textheight,keepaspectratio]{figs/fig2_comp_vs_tamanho.pdf}
+  \end{center}
+  \vspace{-0.2em}
+  {\footnotesize\color{NavyUSP}\textbf{Conclusão:} Funk Carioca (55,7\%) e Pop (56,1\%) seguem bem acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%) na faixa controlada (Kruskal-Wallis $H = 1.904{,}5$, $p < 10^{-100}$).}
+\end{frame}
+
+% --- SLIDE 12 ---
+% ROTEIRO DE FALA (Pessoa 4 - Gabriela):
+% "Para tornar esses números concretos, pegamos dois exemplos reais da base com mais de 80 palavras. De um lado, 'Comparsas' de Ana Carolina e Seu Jorge repete o mesmo refrão até atingir 93,6% de compressão — 1.154 bytes viram apenas 74 bytes no zlib! Do outro, 'Ela' de Lô Borges tem versos quase únicos: 487 bytes caem só para 328 bytes, 32,6%. Passo agora para o Octavio."
+\begin{frame}{Olhando Dentro dos Dados: Extremos Reais ($\ge 80$ Palavras)}
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Altíssima Compressibilidade: $R_c = 93{,}6\%$}
+        \footnotesize
+        \textbf{Ana Carolina e Seu Jorge} --- \textit{Comparsas / O Pequenez E O Pit Bull} (MPB)\\[0.35em]
+        \textbf{Tamanho:} 256 palavras \quad|\quad \textbf{Original:} 1.154 bytes $\to$ \textbf{\texttt{zlib}:} \textbf{74 bytes}\\[0.45em]
+        \textbf{Trecho real (repetição em bloco):}\\
+        \texttt{``Comparsas / O Pequenez E O Pit Bull}\\
+        \texttt{comparsas / o pequenez e o pit bull /}\\
+        \texttt{Comparsas / O Pequenez E O Pit Bull}\\
+        \texttt{comparsas / o pequenez e o pit bull...''}\\[0.4em]
+        \color{RedAlert}\textit{Um único ponteiro do Lempel-Ziv substitui quase toda a música.}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Baixíssima Compressibilidade: $R_c = 32{,}6\%$}
+        \footnotesize
+        \textbf{Lô Borges} --- \textit{Ela} (MPB)\\[0.35em]
+        \textbf{Tamanho:} 100 palavras \quad|\quad \textbf{Original:} 487 bytes $\to$ \textbf{\texttt{zlib}:} \textbf{328 bytes}\\[0.45em]
+        \textbf{Trecho real (narrativa sem refrão):}\\
+        \texttt{``Quando Chego / A fim de falar /}\\
+        \texttt{ela dorme em frente a tevê /}\\
+        \texttt{E se esquece...''}\\[0.85em]
+        \color{GreenIntuition}\textit{Poucos trechos repetidos: o compressor só economiza palavras comuns e sílabas do português.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{center}
+    \footnotesize\color{BlueUSP}Nota: dentro de um \textit{mesmo} gênero (MPB), a dispersão vai de versos quase sem repetição (32,6\%) a mantras musicais (93,6\%).
+  \end{center}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 5: Octavio Gomes Carneiro (2m30) — Slides 13 e 14 =================
+% ==============================================================================
+
+\section{Pergunta 2: Gerações}
+
+% --- SLIDE 13 ---
+% ROTEIRO DE FALA (Pessoa 5 - Octavio):
+% "Obrigado, Gabriela! Na Pergunta 2 replicamos o espírito de Colin Morris no Brasil: comparamos 10 ícones da MPB dos anos 70 (3.422 músicas) contra 8 nomes do Pop, Funk e Sertanejo atual (1.207 músicas). O resultado impressiona pela semelhança com a Billboard: a mediana sobe de 46,9% para 56,2% — um aumento de +9,4 pontos percentuais, ou +20,0% relativo, com p = 7,3e-69 no teste de Mann-Whitney."
+\begin{frame}{Pergunta 2: MPB Anos 70 vs. Pop / Funk / Sertanejo Atual}
+  \guidebox{Mesma régua ($R_c$ via LZ) comparando duas coortes de artistas (o Vagalume não traz ano por faixa). \textbf{Como ler:} deslocamento para cima/direita = letras mais previsíveis.}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.61\textwidth}
+      \includegraphics[width=\textwidth,height=0.68\textheight,keepaspectratio]{figs/fig3_mpb70_vs_pop.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Coortes e Resultado}
+        \footnotesize
+        \textbf{MPB Anos 70} ($n=3.422$, 10 artistas): Chico, Caetano, Gil, Elis, Gal, Milton, Bethânia, Belchior, Jorge Ben Jor, Raul Seixas.\\[0.35em]
+        \textbf{Atual} ($n=1.207$, 8 artistas): Anitta, Ludmilla, Pabllo Vittar, Luísa Sonza, Marília Mendonça, Gusttavo Lima, Henrique e Juliano, Luan Santana.\\[0.4em]
+        \textbf{Diferença:} \textbf{+9,4 p.p.} (\textbf{+20,0\%} relativo), Mann-Whitney $p = 7{,}3 \times 10^{-69}$ (também mantida na faixa 100--250 palavras: 49,1\% vs. 55,8\%).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 14 ---
+% ROTEIRO DE FALA (Pessoa 5 - Octavio):
+% "Mas olhar só a média esconde nuances muito legais! Quando abrimos os 18 artistas no gráfico, vemos que o topo é puxado por Pop/Funk (Ludmilla 71,5%, Pabllo Vittar 69,3%, Anitta 66,6%). Porém, no Sertanejo atual, Marília Mendonça (45,8%) e Henrique e Juliano (45,5%) ficam no nível da MPB clássica! E nos anos 70, Jorge Ben Jor (51,6%) puxa o grupo para cima por causa dos seus refrões rítmicos. Passo para o Pedro."
+\begin{frame}{Zoom por Artista: Quem Puxa Cada Geração?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.65\textwidth}
+      \includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figs/fig4_artistas_geracoes.pdf}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{exampleblock}{Nuances nos Dados}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Topo (Pop/Funk):} Ludmilla (\textbf{71,5\%}), Pabllo Vittar (\textbf{69,3\%}), Anitta (\textbf{66,6\%}), Luísa Sonza (\textbf{66,1\%}).
+          \item \textbf{Exceção no Atual:} Marília Mendonça (\textbf{45,8\%}) e Henrique \& Juliano (\textbf{45,5\%}) contam histórias completas, no nível da MPB 70.
+          \item \textbf{Mais repetitivos nos anos 70:} Jorge Ben Jor (\textbf{51,6\%}) e Raul Seixas (\textbf{51,4\%}) vs. Belchior (\textbf{43,2\%}).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 6: Pedro Custodio Bonifacio (2m30) — Slides 15 a 17 ===============
+% ==============================================================================
+
+\section{Pergunta 3: Bits por Palavra e KL}
+
+% --- SLIDE 15 ---
+% ROTEIRO DE FALA (Pessoa 6 - Pedro):
+% "Obrigado, Octavio! Na Pergunta 3 medimos quantos bits cada gênero precisa usando amostras padronizadas de 200 mil palavras. No painel esquerdo, em bits por palavra, o código de Huffman fica a apenas 0,03 bit acima da entropia i.i.d. H(P_g) — confirmando o teorema H <= L* < H+1 — e a entropia condicional com memória de 1 palavra cai pela metade (5,1 a 5,5 bits). No painel direito, no alfabeto de caracteres, o zlib cai bem abaixo de H_char porque aproveita ordem e refrões."
+\begin{frame}{Pergunta 3: Quantos Bits Cada Gênero Precisa?}
+  \guidebox{Comparamos no \textbf{mesmo alfabeto} (200 mil palavras/gênero): à esq., \textbf{palavras} ($H$, Huffman $L^*$, $H(W_t\mid W_{t-1})$); à dir., \textbf{caracteres} ($H_{\text{char}}$, $L^*_{\text{char}}$, \texttt{zlib}).}
+  \begin{center}
+    \includegraphics[width=0.96\textwidth,height=0.58\textheight,keepaspectratio]{figs/fig5_bits_palavra.pdf}
+  \end{center}
+  \vspace{-0.2em}
+  {\footnotesize\color{NavyUSP}\textbf{Verificação teórica:} (1) $L^*_g - H(P_g) \approx 0{,}03$ bit/palavra ($H \le L^* < H+1$); (2) memória de 1 palavra corta $\sim 4{,}5$ bits/palavra; (3) no Funk Carioca, o \texttt{zlib} cai para \textbf{2,11 bits/caractere} ($< 4{,}13$ de $H_{\text{char}}$).}
+\end{frame}
+
+% --- SLIDE 16 ---
+% ROTEIRO DE FALA (Pessoa 6 - Pedro):
+% "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero e Romântico funciona como um bom 'dicionário médio' para vários gêneros."
+\begin{frame}{Quanto Custa Usar o Dicionário Errado? --- Matriz KL}
+  \guidebox{A célula $(i, j)$ é $D(P_i \| P_j)$: \textbf{bits extras/palavra} pagos ao codificar o gênero $i$ (linha) usando o código ótimo do gênero $j$ (coluna), com suavização $\alpha = 10^{-4}$ ($|V|=44.603$).}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.61\textwidth}
+      \includegraphics[width=\textwidth,height=0.69\textheight,keepaspectratio]{figs/fig6_kl_heatmap.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{block}{Leitura Rápida da Matriz}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Diagonal = 0,00:} dicionário certo tem custo extra zero.
+          \item \textbf{Maior distância:} codificar \textbf{Gospel} com o dicionário do \textbf{Funk} custa \textbf{3,31 bits extras/palavra}.
+          \item \textbf{Gêneros próximos:} Sertanejo $\to$ Romântico custa apenas \textbf{0,70 bit/palavra}; MPB $\to$ Romântico custa \textbf{0,76 bit/palavra}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 17 ---
+% ROTEIRO DE FALA (Pessoa 6 - Pedro):
+% "O detalhe mais bonito da Divergência KL é sua assimetria, vista no Comentário 2.1 das notas de aula: usar o dicionário estreito do Gospel para codificar o Rap (que tem 18.490 palavras únicas) custa 2,77 bits extras por palavra; mas fazer o inverso, usar o dicionário amplo do Rap para codificar o Gospel, custa só 1,67 bits! Uma diferença de mais de 1 bit inteiro por palavra. Passo para o Ulisses."
+\begin{frame}{A Assimetria da KL na Prática (Comentário 2.1 das Notas)}
+  \vspace{0.1cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Par de maior assimetria: Rap vs. Gospel}
+        \footnotesize
+        \begin{itemize}
+          \item $D(\text{Rap} \| \text{Gospel}) = \mathbf{2{,}77\text{ bits/palavra}}$\\
+          \textit{Usar o dicionário restrito do Gospel (10.299 palavras) para codificar o vocabulário amplo do Rap (18.490 palavras) gera penalidade pesada.}
+          \vspace{0.35em}
+          \item $D(\text{Gospel} \| \text{Rap}) = \mathbf{1{,}67\text{ bits/palavra}}$\\
+          \textit{O dicionário diverso do Rap já cobre grande parte das palavras comuns do Gospel.}
+        \end{itemize}
+        \vspace{0.3em}
+        \centering\textbf{Assimetria:} $|2{,}77 - 1{,}67| = \mathbf{1{,}09\text{ bit/palavra}}$!
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Outro contraste claro: Funk Carioca vs. MPB}
+        \footnotesize
+        $D(\text{Funk} \| \text{MPB}) = \mathbf{2{,}20}$ vs. $D(\text{MPB} \| \text{Funk}) = \mathbf{1{,}96}$ bits/palavra.\\[0.35em]
+        \textbf{O que encarece a troca de dicionário?}\\
+        \begin{itemize}
+          \item Palavras típicas do \textbf{Funk} raras na MPB: \texttt{mc}, \texttt{tá}, \texttt{nois}, \texttt{dj}, \texttt{bonde}, \texttt{senta}, \texttt{bumbum}.
+          \item Palavras típicas da \textbf{MPB} raras no Funk: \texttt{amor}, \texttt{mar}, \texttt{meu}, \texttt{que}, \texttt{em}.
+        \end{itemize}
+        \vspace{0.2em}
+        \color{GreenIntuition}\textit{A matriz de KL captura assinatura vocabular e assimetria de riqueza léxica ao mesmo tempo.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% === PESSOA 7: Ulisses Paixao Cordeiro (2m30) — Slides 18 a 20 ================
+% ==============================================================================
+
+\section{Pergunta 4: NCD e Conclusões}
+
+% --- SLIDE 18 ---
+% ROTEIRO DE FALA (Pessoa 7 - Ulisses):
+% "Obrigado, Pedro! Na Pergunta 4 testamos um desafio radical: será que só o zlib, sem saber português nem ver rótulos de gênero, consegue agrupar 20 artistas de 5 gêneros diferentes? Pegamos exatamente 15 KB de letras por artista — para que a concatenação x+y caiba na janela de 32 KB do zlib — calculamos a matriz NCD de todos os pares e geramos este dendrograma."
+\begin{frame}{Pergunta 4: Agrupando Artistas Só com Compressão (NCD)}
+  \guidebox{Cada um dos 20 artistas (5 gêneros) vira um bloco exato de \textbf{15 KB} (cabe na janela de 32 KB do \texttt{zlib} ao concatenar $x+y$). Calculamos $\text{NCD}(x,y)$ \textbf{sem informar o gênero ao algoritmo}.}
+  \begin{center}
+    \includegraphics[width=0.95\textwidth,height=0.66\textheight,keepaspectratio]{figs/fig7_ncd_dendrograma.pdf}
+  \end{center}
+\end{frame}
+
+% --- SLIDE 19 ---
+% ROTEIRO DE FALA (Pessoa 7 - Ulisses):
+% "E o que o compressor aprendeu sem entender uma única palavra? Cortando a árvore em 5 grupos, atingimos 65% de pureza e ARI de 0,377! Reparem que os 4 artistas Gospel formam um ramo 100% puro, e 3 dos 4 artistas de Funk Carioca (Ludmilla, Mc Daleste, Mc Livinho) também se isolam juntos. Já MPB, Sertanejo clássico e Rap compartilham mais português coloquial e ficam próximos na árvore."
+\begin{frame}{O Que o Compressor ``Aprendeu'' Sem Entender Português?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Desempenho Não-Supervisionado (5 clusters)}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Pureza dos clusters:} \textbf{65,0\%} (13 de 20 artistas alinhados com o grupo dominante; acaso $\approx 20\%$).
+          \item \textbf{Adjusted Rand Index (ARI):} \textbf{0,377}.
+          \item Faixa das distâncias observadas: $\text{NCD} \in [0{,}870;\; 0{,}971]$.
+        \end{itemize}
+      \end{block}
+      \vspace{0.2em}
+      \begin{exampleblock}{Separação Quase Perfeita}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Gospel/Religioso (4/4):} Padre Zezinho, Diante do Trono, Harpa Cristã e Shirley Carvalhaes se agrupam com precisão de \textbf{100\%}.
+          \item \textbf{Funk Carioca (3/4):} Ludmilla, Mc Daleste e Mc Livinho formam um bloco próprio (Mr.\ Catra fica isolado).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Por que há mistura no ramo central?}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{MPB + Sertanejo clássico + Rap} compartilham estruturas narrativas longas e vocabulário cotidiano do português (conectivos, rimas e verbos comuns).
+          \item \textbf{Mr.\ Catra} e \textbf{Haikaiss} atuam como pontos de fronteira estilística (letras longas e vocabulário próprio que foge da média do bloco).
+          \item \textbf{Lição:} Mesmo operando apenas por casamento de substrings em bytes, o \texttt{zlib} já detecta assinaturas de gênero!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- SLIDE 20 ---
+% ROTEIRO DE FALA (Pessoa 7 - Ulisses):
+% "Para fechar, resumimos nossas 4 perguntas: Funk lidera a compressibilidade mesmo controlando por tamanho; a geração atual é cerca de 20% mais compressível que a MPB dos anos 70; a entropia e a KL quantificam o vocabulário e sua assimetria; e o NCD recupera estilos sem supervisão. Reconhecemos três limitações honestas: gênero por artista, recorte geracional sem ano da faixa e letras finitas. No fundo, Entropia, Compressão e KL são três faces da mesma moeda: medir estrutura em bits. Muito obrigado!"
+\begin{frame}{Síntese, Limitações e Lição Final}
+  \renewcommand{\arraystretch}{1.28}
+  \begin{table}
+    \centering\scriptsize
+    \begin{tabular}{p{0.20\textwidth} p{0.22\textwidth} p{0.46\textwidth}}
+      \toprule
+      \textbf{Pergunta} & \textbf{Ferramenta} & \textbf{Resposta nos Dados (156.210 músicas PT)} \\
+      \midrule
+      \rowcolor{LightSlate}
+      1. Gênero mais repetitivo & Taxa $R_c$ (LZ/\texttt{zlib}) & \textbf{Funk Carioca} (57,3\%) lidera sobre MPB (45,8\%) e Pagode (43,8\%), mesmo controlando tamanho ($p < 10^{-100}$). \\
+      2. MPB 70 vs. Atual & $R_c$ + Mann-Whitney & Geração atual é \textbf{+20,0\%} mais compressível (56,2\% vs. 46,9\%, $p=7{,}3\times 10^{-69}$), com nuances por artista. \\
+      \rowcolor{LightSlate}
+      3. Bits/palavra e KL & $H$, Huffman, $H_{\text{cond}}$, KL & $H \le L^* < H+1$ verificado; memória corta $\sim$4,5 bits; KL revela assimetria ($D(\text{Rap}\|\text{Gospel}) = 2{,}77$ vs. $1{,}67$). \\
+      4. Agrupamento NCD & NCD (15 KB) + UPGMA & Pureza de \textbf{65,0\%} e ARI \textbf{0,377} sem ler rótulos (Gospel 4/4 e Funk 3/4 isolados). \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.15em}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{3 Limitações Honestas}
+        \scriptsize
+        \begin{enumerate}
+          \item Gênero atribuído ao artista, não à música individual.
+          \item Coortes geracionais sem metadado de ano de lançamento.
+          \item Letras têm comprimento finito vs. limite assintótico da taxa $\mathcal{H}(\mathcal{X})$.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{exampleblock}{Lição Final da Disciplina}
+        \footnotesize
+        \textbf{Entropia, Compressão e Divergência KL} são três faces da mesma moeda: \textbf{medir estrutura, redundância e previsibilidade em bits}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

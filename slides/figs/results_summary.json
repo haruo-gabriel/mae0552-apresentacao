@@ -1,0 +1,832 @@
+{
+  "audit": {
+    "artists_raw": 4168,
+    "lyrics_raw": 379931,
+    "artists_null_link_artist": 1,
+    "artists_null_genres": 5,
+    "lyrics_null_alink_lyric": 77,
+    "lyrics_dup_slink": 38,
+    "pt_before_dedup": 157393,
+    "en_raw": 191814,
+    "pt_after_dedup": 157392,
+    "after_join_songs": 156940,
+    "after_join_artists": 2366,
+    "final_songs": 156210,
+    "final_artists": 2348,
+    "removed_short_songs": 730,
+    "unique_primary_genres": 71
+  },
+  "funnel": [
+    {
+      "etapa": "Faixas brutas (lyrics-data.csv)",
+      "musicas": 379931,
+      "artistas": 4168
+    },
+    {
+      "etapa": "Após remover nulos e duplicatas de SLink",
+      "musicas": 379831,
+      "artistas": 4163
+    },
+    {
+      "etapa": "Filtro de idioma (language == 'pt')",
+      "musicas": 157392,
+      "artistas": null
+    },
+    {
+      "etapa": "Inner join com artistas (ALink == Link)",
+      "musicas": 156940,
+      "artistas": 2366
+    },
+    {
+      "etapa": "Filtro mínimo (>= 30 palavras e >= 150 chars)",
+      "musicas": 156210,
+      "artistas": 2348
+    }
+  ],
+  "top_genres_counts": {
+    "Gospel/Religioso": 31030,
+    "Sertanejo": 24226,
+    "Romântico": 14414,
+    "MPB": 12711,
+    "Forró": 10664,
+    "Samba": 7405,
+    "Pop/Rock": 5593,
+    "Pagode": 4241,
+    "Rock": 4007,
+    "Funk Carioca": 3979,
+    "Axé": 3662,
+    "Rap": 3378,
+    "Pop": 3294,
+    "Infantil": 3009,
+    "Velha Guarda": 2952
+  },
+  "q1": {
+    "genre_stats": {
+      "Funk Carioca": {
+        "n": 3979,
+        "median": 57.25,
+        "mean": 58.22,
+        "q25": 47.8,
+        "q75": 69.48
+      },
+      "Pop": {
+        "n": 3294,
+        "median": 54.47,
+        "mean": 54.66,
+        "q25": 43.78,
+        "q75": 65.3
+      },
+      "Rap": {
+        "n": 3378,
+        "median": 52.6,
+        "mean": 53.24,
+        "q25": 49.23,
+        "q75": 56.7
+      },
+      "Rock": {
+        "n": 4007,
+        "median": 51.59,
+        "mean": 52.07,
+        "q25": 43.91,
+        "q75": 60.17
+      },
+      "Pop/Rock": {
+        "n": 5593,
+        "median": 51.44,
+        "mean": 51.91,
+        "q25": 42.57,
+        "q75": 61.11
+      },
+      "Axé": {
+        "n": 3662,
+        "median": 47.6,
+        "mean": 50.51,
+        "q25": 40.42,
+        "q75": 59.24
+      },
+      "Romântico": {
+        "n": 14414,
+        "median": 47.24,
+        "mean": 50.07,
+        "q25": 40.44,
+        "q75": 59.13
+      },
+      "Forró": {
+        "n": 10664,
+        "median": 46.54,
+        "mean": 49.73,
+        "q25": 40.2,
+        "q75": 57.79
+      },
+      "Sertanejo": {
+        "n": 24226,
+        "median": 46.29,
+        "mean": 50.14,
+        "q25": 41.46,
+        "q75": 57.91
+      },
+      "Gospel/Religioso": {
+        "n": 31030,
+        "median": 46.17,
+        "mean": 48.32,
+        "q25": 40.06,
+        "q75": 55.47
+      },
+      "MPB": {
+        "n": 12711,
+        "median": 45.8,
+        "mean": 47.59,
+        "q25": 39.43,
+        "q75": 54.47
+      },
+      "Samba": {
+        "n": 7405,
+        "median": 43.86,
+        "mean": 46.97,
+        "q25": 38.17,
+        "q75": 54.02
+      },
+      "Pagode": {
+        "n": 4241,
+        "median": 43.76,
+        "mean": 48.14,
+        "q25": 39.2,
+        "q75": 54.62
+      }
+    },
+    "kw_global_H": 4774.124433989832,
+    "kw_global_p": 0.0,
+    "kw_ctrl_n": 76553,
+    "kw_ctrl_H": 1904.477176939485,
+    "kw_ctrl_p": 0.0,
+    "ctrl_medians": {
+      "Pop": 56.07,
+      "Funk Carioca": 55.73,
+      "Pop/Rock": 54.39,
+      "Rock": 53.78,
+      "Axé": 52.61,
+      "Forró": 51.29,
+      "Romântico": 50.69,
+      "MPB": 49.49,
+      "Gospel/Religioso": 49.28,
+      "Rap": 48.29,
+      "Sertanejo": 47.92,
+      "Samba": 47.52,
+      "Pagode": 45.67
+    },
+    "extreme_high": {
+      "artist": "Ana Carolina e Seu Jorge",
+      "song": "Comparsas / O Pequenez E O Pit Bull",
+      "genre": "MPB",
+      "words": 256,
+      "orig_bytes": 1154,
+      "zlib_bytes": 74,
+      "rc_pct": 93.6,
+      "snippet": "Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull"
+    },
+    "extreme_low": {
+      "artist": "Lô Borges",
+      "song": "Ela",
+      "genre": "MPB",
+      "words": 100,
+      "orig_bytes": 487,
+      "zlib_bytes": 328,
+      "rc_pct": 32.6,
+      "snippet": "Quando Chego / A fim de falar / ela dorme em frente a tevê / E se esquece"
+    }
+  },
+  "q2": {
+    "mpb70_n": 3422,
+    "atual_n": 1207,
+    "mpb70_median": 46.87,
+    "atual_median": 56.23,
+    "mpb70_mean": 47.93,
+    "atual_mean": 56.68,
+    "diff_pp": 9.37,
+    "diff_rel_pct": 20.0,
+    "mw_u": 2765320.0,
+    "mw_p": 7.27989808793199e-69,
+    "ctrl_mpb70_median": 49.13,
+    "ctrl_atual_median": 55.75,
+    "ctrl_mw_p": 8.092445043051721e-25,
+    "artists_ranking": [
+      {
+        "artist": "Ludmilla",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 97,
+        "median": 71.47,
+        "q25": 59.81,
+        "q75": 75.47
+      },
+      {
+        "artist": "Pabllo Vittar",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 60,
+        "median": 69.26,
+        "q25": 63.27,
+        "q75": 73.17
+      },
+      {
+        "artist": "Anitta",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 95,
+        "median": 66.61,
+        "q25": 56.62,
+        "q75": 73.88
+      },
+      {
+        "artist": "Luísa Sonza",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 45,
+        "median": 66.09,
+        "q25": 54.63,
+        "q75": 71.77
+      },
+      {
+        "artist": "Luan Santana",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 238,
+        "median": 62.22,
+        "q25": 46.65,
+        "q75": 70.07
+      },
+      {
+        "artist": "Gusttavo Lima",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 324,
+        "median": 52.98,
+        "q25": 41.54,
+        "q75": 66.49
+      },
+      {
+        "artist": "Jorge Ben Jor",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 247,
+        "median": 51.64,
+        "q25": 45.19,
+        "q75": 59.84
+      },
+      {
+        "artist": "Raul Seixas",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 178,
+        "median": 51.43,
+        "q25": 45.63,
+        "q75": 60.2
+      },
+      {
+        "artist": "Gilberto Gil",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 456,
+        "median": 47.61,
+        "q25": 42.85,
+        "q75": 54.32
+      },
+      {
+        "artist": "Chico Buarque",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 399,
+        "median": 47.11,
+        "q25": 41.01,
+        "q75": 53.84
+      },
+      {
+        "artist": "Elis Regina",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 338,
+        "median": 46.6,
+        "q25": 40.51,
+        "q75": 54.59
+      },
+      {
+        "artist": "Milton Nascimento",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 267,
+        "median": 46.39,
+        "q25": 40.54,
+        "q75": 53.8
+      },
+      {
+        "artist": "Caetano Veloso",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 448,
+        "median": 46.05,
+        "q25": 39.68,
+        "q75": 54.46
+      },
+      {
+        "artist": "Marília Mendonça",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 123,
+        "median": 45.77,
+        "q25": 40.76,
+        "q75": 64.47
+      },
+      {
+        "artist": "Gal Costa",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 386,
+        "median": 45.66,
+        "q25": 38.77,
+        "q75": 53.09
+      },
+      {
+        "artist": "Henrique e Juliano",
+        "generation": "Pop / Funk / Sertanejo Atual",
+        "n": 225,
+        "median": 45.45,
+        "q25": 39.87,
+        "q75": 55.1
+      },
+      {
+        "artist": "Maria Bethânia",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 591,
+        "median": 44.5,
+        "q25": 38.46,
+        "q75": 51.35
+      },
+      {
+        "artist": "Belchior",
+        "generation": "MPB Clássica (anos 70)",
+        "n": 112,
+        "median": 43.22,
+        "q25": 38.14,
+        "q75": 50.68
+      }
+    ]
+  },
+  "q3": {
+    "n_tokens_per_genre": 200000,
+    "union_vocab_size": 44603,
+    "alpha": 0.0001,
+    "bits_table": [
+      {
+        "Genero": "Rap",
+        "Vocab_Unico": 18490,
+        "H_Shannon": 10.21,
+        "Huffman_L": 10.244,
+        "H_cond_1": 5.454,
+        "H_char": 4.123,
+        "Huffman_char": 4.174,
+        "zlib_bits_char": 2.861,
+        "zlib_bits_palavra": 14.685,
+        "Gap_Huffman_H": 0.034
+      },
+      {
+        "Genero": "MPB",
+        "Vocab_Unico": 15085,
+        "H_Shannon": 9.845,
+        "Huffman_L": 9.874,
+        "H_cond_1": 5.397,
+        "H_char": 4.096,
+        "Huffman_char": 4.144,
+        "zlib_bits_char": 2.569,
+        "zlib_bits_palavra": 12.841,
+        "Gap_Huffman_H": 0.029
+      },
+      {
+        "Genero": "Samba",
+        "Vocab_Unico": 13866,
+        "H_Shannon": 9.786,
+        "Huffman_L": 9.816,
+        "H_cond_1": 5.355,
+        "H_char": 4.106,
+        "Huffman_char": 4.152,
+        "zlib_bits_char": 2.521,
+        "zlib_bits_palavra": 12.691,
+        "Gap_Huffman_H": 0.03
+      },
+      {
+        "Genero": "Funk Carioca",
+        "Vocab_Unico": 11989,
+        "H_Shannon": 9.774,
+        "Huffman_L": 9.806,
+        "H_cond_1": 5.119,
+        "H_char": 4.129,
+        "Huffman_char": 4.175,
+        "zlib_bits_char": 2.113,
+        "zlib_bits_palavra": 10.582,
+        "Gap_Huffman_H": 0.032
+      },
+      {
+        "Genero": "Rock",
+        "Vocab_Unico": 13811,
+        "H_Shannon": 9.687,
+        "Huffman_L": 9.718,
+        "H_cond_1": 5.298,
+        "H_char": 4.109,
+        "Huffman_char": 4.155,
+        "zlib_bits_char": 2.415,
+        "zlib_bits_palavra": 12.091,
+        "Gap_Huffman_H": 0.031
+      },
+      {
+        "Genero": "Sertanejo",
+        "Vocab_Unico": 11851,
+        "H_Shannon": 9.578,
+        "Huffman_L": 9.609,
+        "H_cond_1": 5.411,
+        "H_char": 4.091,
+        "Huffman_char": 4.14,
+        "zlib_bits_char": 2.443,
+        "zlib_bits_palavra": 12.381,
+        "Gap_Huffman_H": 0.03
+      },
+      {
+        "Genero": "Gospel/Religioso",
+        "Vocab_Unico": 10299,
+        "H_Shannon": 9.388,
+        "Huffman_L": 9.417,
+        "H_cond_1": 5.421,
+        "H_char": 4.079,
+        "Huffman_char": 4.117,
+        "zlib_bits_char": 2.371,
+        "zlib_bits_palavra": 11.996,
+        "Gap_Huffman_H": 0.029
+      },
+      {
+        "Genero": "Romântico",
+        "Vocab_Unico": 10234,
+        "H_Shannon": 9.277,
+        "Huffman_L": 9.31,
+        "H_cond_1": 5.385,
+        "H_char": 4.09,
+        "Huffman_char": 4.134,
+        "zlib_bits_char": 2.305,
+        "zlib_bits_palavra": 11.446,
+        "Gap_Huffman_H": 0.033
+      }
+    ],
+    "kl_matrix": {
+      "Rap": {
+        "Rap": 0.0,
+        "MPB": 1.42,
+        "Samba": 1.523,
+        "Funk Carioca": 1.46,
+        "Rock": 1.136,
+        "Sertanejo": 1.261,
+        "Gospel/Religioso": 1.673,
+        "Romântico": 1.059
+      },
+      "MPB": {
+        "Rap": 1.872,
+        "MPB": 0.0,
+        "Samba": 1.027,
+        "Funk Carioca": 2.196,
+        "Rock": 1.051,
+        "Sertanejo": 0.995,
+        "Gospel/Religioso": 1.549,
+        "Romântico": 0.764
+      },
+      "Samba": {
+        "Rap": 1.939,
+        "MPB": 1.089,
+        "Samba": 0.0,
+        "Funk Carioca": 2.027,
+        "Rock": 1.214,
+        "Sertanejo": 0.963,
+        "Gospel/Religioso": 1.654,
+        "Romântico": 0.787
+      },
+      "Funk Carioca": {
+        "Rap": 1.79,
+        "MPB": 1.958,
+        "Samba": 1.842,
+        "Funk Carioca": 0.0,
+        "Rock": 1.666,
+        "Sertanejo": 1.527,
+        "Gospel/Religioso": 2.318,
+        "Romântico": 1.304
+      },
+      "Rock": {
+        "Rap": 1.727,
+        "MPB": 1.156,
+        "Samba": 1.33,
+        "Funk Carioca": 2.053,
+        "Rock": 0.0,
+        "Sertanejo": 1.075,
+        "Gospel/Religioso": 1.513,
+        "Romântico": 0.774
+      },
+      "Sertanejo": {
+        "Rap": 2.123,
+        "MPB": 1.356,
+        "Samba": 1.375,
+        "Funk Carioca": 2.143,
+        "Rock": 1.292,
+        "Sertanejo": 0.0,
+        "Gospel/Religioso": 1.63,
+        "Romântico": 0.699
+      },
+      "Gospel/Religioso": {
+        "Rap": 2.767,
+        "MPB": 1.973,
+        "Samba": 2.199,
+        "Funk Carioca": 3.308,
+        "Rock": 1.839,
+        "Sertanejo": 1.771,
+        "Gospel/Religioso": 0.0,
+        "Romântico": 1.34
+      },
+      "Romântico": {
+        "Rap": 2.143,
+        "MPB": 1.349,
+        "Samba": 1.406,
+        "Funk Carioca": 2.226,
+        "Rock": 1.255,
+        "Sertanejo": 0.892,
+        "Gospel/Religioso": 1.566,
+        "Romântico": 0.0
+      }
+    },
+    "asym_checks": [
+      {
+        "p": "Funk Carioca",
+        "q": "MPB",
+        "D_p_q": 2.196,
+        "D_q_p": 1.958,
+        "diff": 0.238
+      },
+      {
+        "p": "Rap",
+        "q": "Funk Carioca",
+        "D_p_q": 1.79,
+        "D_q_p": 1.46,
+        "diff": 0.33
+      },
+      {
+        "p": "Gospel/Religioso",
+        "q": "MPB",
+        "D_p_q": 1.549,
+        "D_q_p": 1.973,
+        "diff": 0.423
+      }
+    ],
+    "max_asym_pair": {
+      "g1": "Rap",
+      "g2": "Gospel/Religioso",
+      "d_12": 2.767,
+      "d_21": 1.673
+    },
+    "top_mpb_words_vs_funk": [
+      [
+        "amor",
+        0.0118
+      ],
+      [
+        "am",
+        0.0114
+      ],
+      [
+        "que",
+        0.009
+      ],
+      [
+        "mar",
+        0.0081
+      ],
+      [
+        "a",
+        0.0075
+      ],
+      [
+        "em",
+        0.0067
+      ],
+      [
+        "meu",
+        0.0067
+      ],
+      [
+        "dm",
+        0.0065
+      ]
+    ],
+    "top_funk_words_vs_mpb": [
+      [
+        "mc",
+        0.0301
+      ],
+      [
+        "tá",
+        0.0257
+      ],
+      [
+        "nois",
+        0.0218
+      ],
+      [
+        "dj",
+        0.0204
+      ],
+      [
+        "bonde",
+        0.0159
+      ],
+      [
+        "senta",
+        0.0156
+      ],
+      [
+        "vem",
+        0.0151
+      ],
+      [
+        "bumbum",
+        0.0141
+      ]
+    ]
+  },
+  "q4": {
+    "bytes_per_artist": 15000,
+    "artists": [
+      {
+        "artist": "Maria Bethânia",
+        "genre": "MPB"
+      },
+      {
+        "artist": "Gilberto Gil",
+        "genre": "MPB"
+      },
+      {
+        "artist": "Caetano Veloso",
+        "genre": "MPB"
+      },
+      {
+        "artist": "Gal Costa",
+        "genre": "MPB"
+      },
+      {
+        "artist": "Mc Daleste",
+        "genre": "Funk Carioca"
+      },
+      {
+        "artist": "Mc Livinho",
+        "genre": "Funk Carioca"
+      },
+      {
+        "artist": "Ludmilla",
+        "genre": "Funk Carioca"
+      },
+      {
+        "artist": "Mr. Catra",
+        "genre": "Funk Carioca"
+      },
+      {
+        "artist": "Padre Zezinho",
+        "genre": "Gospel/Religioso"
+      },
+      {
+        "artist": "Diante do Trono",
+        "genre": "Gospel/Religioso"
+      },
+      {
+        "artist": "Harpa Cristã",
+        "genre": "Gospel/Religioso"
+      },
+      {
+        "artist": "Shirley Carvalhaes",
+        "genre": "Gospel/Religioso"
+      },
+      {
+        "artist": "Tonico e Tinoco",
+        "genre": "Sertanejo"
+      },
+      {
+        "artist": "Lourenço & Lourival",
+        "genre": "Sertanejo"
+      },
+      {
+        "artist": "Teodoro e Sampaio",
+        "genre": "Sertanejo"
+      },
+      {
+        "artist": "Zezé Di Camargo e Luciano",
+        "genre": "Sertanejo"
+      },
+      {
+        "artist": "Apocalipse 16",
+        "genre": "Rap"
+      },
+      {
+        "artist": "Haikaiss",
+        "genre": "Rap"
+      },
+      {
+        "artist": "3030",
+        "genre": "Rap"
+      },
+      {
+        "artist": "Gabriel O Pensador",
+        "genre": "Rap"
+      }
+    ],
+    "ari": 0.377,
+    "purity_pct": 65.0,
+    "ncd_min": 0.87,
+    "ncd_max": 0.971,
+    "clusters": [
+      {
+        "Artist": "Mc Daleste",
+        "Genre": "Funk Carioca",
+        "Cluster": 1
+      },
+      {
+        "Artist": "Mc Livinho",
+        "Genre": "Funk Carioca",
+        "Cluster": 1
+      },
+      {
+        "Artist": "Ludmilla",
+        "Genre": "Funk Carioca",
+        "Cluster": 1
+      },
+      {
+        "Artist": "Mr. Catra",
+        "Genre": "Funk Carioca",
+        "Cluster": 2
+      },
+      {
+        "Artist": "Padre Zezinho",
+        "Genre": "Gospel/Religioso",
+        "Cluster": 3
+      },
+      {
+        "Artist": "Diante do Trono",
+        "Genre": "Gospel/Religioso",
+        "Cluster": 3
+      },
+      {
+        "Artist": "Harpa Cristã",
+        "Genre": "Gospel/Religioso",
+        "Cluster": 3
+      },
+      {
+        "Artist": "Shirley Carvalhaes",
+        "Genre": "Gospel/Religioso",
+        "Cluster": 3
+      },
+      {
+        "Artist": "Maria Bethânia",
+        "Genre": "MPB",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Gilberto Gil",
+        "Genre": "MPB",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Caetano Veloso",
+        "Genre": "MPB",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Gal Costa",
+        "Genre": "MPB",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Apocalipse 16",
+        "Genre": "Rap",
+        "Cluster": 4
+      },
+      {
+        "Artist": "3030",
+        "Genre": "Rap",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Gabriel O Pensador",
+        "Genre": "Rap",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Tonico e Tinoco",
+        "Genre": "Sertanejo",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Lourenço & Lourival",
+        "Genre": "Sertanejo",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Teodoro e Sampaio",
+        "Genre": "Sertanejo",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Zezé Di Camargo e Luciano",
+        "Genre": "Sertanejo",
+        "Cluster": 4
+      },
+      {
+        "Artist": "Haikaiss",
+        "Genre": "Rap",
+        "Cluster": 5
+      }
+    ]
+  }
+}
