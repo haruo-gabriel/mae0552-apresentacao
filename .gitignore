@@ -27,3 +27,10 @@ Thumbs.db
 *.out
 *.snm
 *.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.vrb
+*.bbl
+*.blg
+slides/slides/
