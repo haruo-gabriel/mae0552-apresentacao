@@ -6,6 +6,7 @@
     "artists_null_genres": 5,
     "lyrics_null_alink_lyric": 77,
     "lyrics_dup_slink": 38,
+    "lyrics_dup_slink_removed": 23,
     "pt_before_dedup": 157393,
     "en_raw": 191814,
     "pt_after_dedup": 157392,
@@ -175,14 +176,14 @@
       "Pagode": 45.67
     },
     "extreme_high": {
-      "artist": "Ana Carolina e Seu Jorge",
-      "song": "Comparsas / O Pequenez E O Pit Bull",
+      "artist": "Caetano Veloso",
+      "song": "Parabéns",
       "genre": "MPB",
-      "words": 256,
-      "orig_bytes": 1154,
-      "zlib_bytes": 74,
-      "rc_pct": 93.6,
-      "snippet": "Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull / Comparsas / O Pequenez E O Pit Bull comparsas / o pequenez e o pit bull"
+      "words": 261,
+      "orig_bytes": 1392,
+      "zlib_bytes": 129,
+      "rc_pct": 90.7,
+      "snippet": "Tudo mega bom, giga bom, tera bom / Tudo tudo mega bom, giga bom, tera bom / Tudo mega bom, giga bom, tera bom / Tudo tudo mega bom, giga bom, tera bom"
     },
     "extreme_low": {
       "artist": "Lô Borges",
@@ -209,6 +210,9 @@
     "ctrl_mpb70_median": 49.13,
     "ctrl_atual_median": 55.75,
     "ctrl_mw_p": 8.092445043051721e-25,
+    "artist_level_70s_median": 46.49,
+    "artist_level_atual_median": 64.16,
+    "artist_level_mw_p": 0.026646556058320763,
     "artists_ranking": [
       {
         "artist": "Ludmilla",
@@ -260,7 +264,7 @@
       },
       {
         "artist": "Jorge Ben Jor",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 247,
         "median": 51.64,
         "q25": 45.19,
@@ -268,7 +272,7 @@
       },
       {
         "artist": "Raul Seixas",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 178,
         "median": 51.43,
         "q25": 45.63,
@@ -276,7 +280,7 @@
       },
       {
         "artist": "Gilberto Gil",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 456,
         "median": 47.61,
         "q25": 42.85,
@@ -284,7 +288,7 @@
       },
       {
         "artist": "Chico Buarque",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 399,
         "median": 47.11,
         "q25": 41.01,
@@ -292,7 +296,7 @@
       },
       {
         "artist": "Elis Regina",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 338,
         "median": 46.6,
         "q25": 40.51,
@@ -300,7 +304,7 @@
       },
       {
         "artist": "Milton Nascimento",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 267,
         "median": 46.39,
         "q25": 40.54,
@@ -308,7 +312,7 @@
       },
       {
         "artist": "Caetano Veloso",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 448,
         "median": 46.05,
         "q25": 39.68,
@@ -324,7 +328,7 @@
       },
       {
         "artist": "Gal Costa",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 386,
         "median": 45.66,
         "q25": 38.77,
@@ -340,7 +344,7 @@
       },
       {
         "artist": "Maria Bethânia",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 591,
         "median": 44.5,
         "q25": 38.46,
@@ -348,7 +352,7 @@
       },
       {
         "artist": "Belchior",
-        "generation": "MPB Clássica (anos 70)",
+        "generation": "Clássicos Anos 70 (MPB/Rock/Samba)",
         "n": 112,
         "median": 43.22,
         "q25": 38.14,
@@ -366,9 +370,9 @@
         "Vocab_Unico": 18490,
         "H_Shannon": 10.21,
         "Huffman_L": 10.244,
-        "H_cond_1": 5.454,
         "H_char": 4.123,
         "Huffman_char": 4.174,
+        "H_char_cond_1": 3.261,
         "zlib_bits_char": 2.861,
         "zlib_bits_palavra": 14.685,
         "Gap_Huffman_H": 0.034
@@ -378,9 +382,9 @@
         "Vocab_Unico": 15085,
         "H_Shannon": 9.845,
         "Huffman_L": 9.874,
-        "H_cond_1": 5.397,
         "H_char": 4.096,
         "Huffman_char": 4.144,
+        "H_char_cond_1": 3.197,
         "zlib_bits_char": 2.569,
         "zlib_bits_palavra": 12.841,
         "Gap_Huffman_H": 0.029
@@ -390,9 +394,9 @@
         "Vocab_Unico": 13866,
         "H_Shannon": 9.786,
         "Huffman_L": 9.816,
-        "H_cond_1": 5.355,
         "H_char": 4.106,
         "Huffman_char": 4.152,
+        "H_char_cond_1": 3.196,
         "zlib_bits_char": 2.521,
         "zlib_bits_palavra": 12.691,
         "Gap_Huffman_H": 0.03
@@ -402,9 +406,9 @@
         "Vocab_Unico": 11989,
         "H_Shannon": 9.774,
         "Huffman_L": 9.806,
-        "H_cond_1": 5.119,
         "H_char": 4.129,
         "Huffman_char": 4.175,
+        "H_char_cond_1": 3.219,
         "zlib_bits_char": 2.113,
         "zlib_bits_palavra": 10.582,
         "Gap_Huffman_H": 0.032
@@ -414,9 +418,9 @@
         "Vocab_Unico": 13811,
         "H_Shannon": 9.687,
         "Huffman_L": 9.718,
-        "H_cond_1": 5.298,
         "H_char": 4.109,
         "Huffman_char": 4.155,
+        "H_char_cond_1": 3.207,
         "zlib_bits_char": 2.415,
         "zlib_bits_palavra": 12.091,
         "Gap_Huffman_H": 0.031
@@ -426,9 +430,9 @@
         "Vocab_Unico": 11851,
         "H_Shannon": 9.578,
         "Huffman_L": 9.609,
-        "H_cond_1": 5.411,
         "H_char": 4.091,
         "Huffman_char": 4.14,
+        "H_char_cond_1": 3.146,
         "zlib_bits_char": 2.443,
         "zlib_bits_palavra": 12.381,
         "Gap_Huffman_H": 0.03
@@ -438,9 +442,9 @@
         "Vocab_Unico": 10299,
         "H_Shannon": 9.388,
         "Huffman_L": 9.417,
-        "H_cond_1": 5.421,
         "H_char": 4.079,
         "Huffman_char": 4.117,
+        "H_char_cond_1": 3.164,
         "zlib_bits_char": 2.371,
         "zlib_bits_palavra": 11.996,
         "Gap_Huffman_H": 0.029
@@ -450,9 +454,9 @@
         "Vocab_Unico": 10234,
         "H_Shannon": 9.277,
         "Huffman_L": 9.31,
-        "H_cond_1": 5.385,
         "H_char": 4.09,
         "Huffman_char": 4.134,
+        "H_char_cond_1": 3.123,
         "zlib_bits_char": 2.305,
         "zlib_bits_palavra": 11.446,
         "Gap_Huffman_H": 0.033
@@ -461,82 +465,82 @@
     "kl_matrix": {
       "Rap": {
         "Rap": 0.0,
-        "MPB": 1.42,
-        "Samba": 1.523,
-        "Funk Carioca": 1.46,
-        "Rock": 1.136,
-        "Sertanejo": 1.261,
-        "Gospel/Religioso": 1.673,
-        "Romântico": 1.059
+        "MPB": 1.872,
+        "Samba": 1.939,
+        "Funk Carioca": 1.79,
+        "Rock": 1.727,
+        "Sertanejo": 2.123,
+        "Gospel/Religioso": 2.767,
+        "Romântico": 2.143
       },
       "MPB": {
-        "Rap": 1.872,
+        "Rap": 1.42,
         "MPB": 0.0,
-        "Samba": 1.027,
-        "Funk Carioca": 2.196,
-        "Rock": 1.051,
-        "Sertanejo": 0.995,
-        "Gospel/Religioso": 1.549,
-        "Romântico": 0.764
+        "Samba": 1.089,
+        "Funk Carioca": 1.958,
+        "Rock": 1.156,
+        "Sertanejo": 1.356,
+        "Gospel/Religioso": 1.973,
+        "Romântico": 1.349
       },
       "Samba": {
-        "Rap": 1.939,
-        "MPB": 1.089,
+        "Rap": 1.523,
+        "MPB": 1.027,
         "Samba": 0.0,
-        "Funk Carioca": 2.027,
-        "Rock": 1.214,
-        "Sertanejo": 0.963,
-        "Gospel/Religioso": 1.654,
-        "Romântico": 0.787
+        "Funk Carioca": 1.842,
+        "Rock": 1.33,
+        "Sertanejo": 1.375,
+        "Gospel/Religioso": 2.199,
+        "Romântico": 1.406
       },
       "Funk Carioca": {
-        "Rap": 1.79,
-        "MPB": 1.958,
-        "Samba": 1.842,
+        "Rap": 1.46,
+        "MPB": 2.196,
+        "Samba": 2.027,
         "Funk Carioca": 0.0,
-        "Rock": 1.666,
-        "Sertanejo": 1.527,
-        "Gospel/Religioso": 2.318,
-        "Romântico": 1.304
+        "Rock": 2.053,
+        "Sertanejo": 2.143,
+        "Gospel/Religioso": 3.308,
+        "Romântico": 2.226
       },
       "Rock": {
-        "Rap": 1.727,
-        "MPB": 1.156,
-        "Samba": 1.33,
-        "Funk Carioca": 2.053,
+        "Rap": 1.136,
+        "MPB": 1.051,
+        "Samba": 1.214,
+        "Funk Carioca": 1.666,
         "Rock": 0.0,
-        "Sertanejo": 1.075,
-        "Gospel/Religioso": 1.513,
-        "Romântico": 0.774
+        "Sertanejo": 1.292,
+        "Gospel/Religioso": 1.839,
+        "Romântico": 1.255
       },
       "Sertanejo": {
-        "Rap": 2.123,
-        "MPB": 1.356,
-        "Samba": 1.375,
-        "Funk Carioca": 2.143,
-        "Rock": 1.292,
+        "Rap": 1.261,
+        "MPB": 0.995,
+        "Samba": 0.963,
+        "Funk Carioca": 1.527,
+        "Rock": 1.075,
         "Sertanejo": 0.0,
-        "Gospel/Religioso": 1.63,
-        "Romântico": 0.699
+        "Gospel/Religioso": 1.771,
+        "Romântico": 0.892
       },
       "Gospel/Religioso": {
-        "Rap": 2.767,
-        "MPB": 1.973,
-        "Samba": 2.199,
-        "Funk Carioca": 3.308,
-        "Rock": 1.839,
-        "Sertanejo": 1.771,
+        "Rap": 1.673,
+        "MPB": 1.549,
+        "Samba": 1.654,
+        "Funk Carioca": 2.318,
+        "Rock": 1.513,
+        "Sertanejo": 1.63,
         "Gospel/Religioso": 0.0,
-        "Romântico": 1.34
+        "Romântico": 1.566
       },
       "Romântico": {
-        "Rap": 2.143,
-        "MPB": 1.349,
-        "Samba": 1.406,
-        "Funk Carioca": 2.226,
-        "Rock": 1.255,
-        "Sertanejo": 0.892,
-        "Gospel/Religioso": 1.566,
+        "Rap": 1.059,
+        "MPB": 0.764,
+        "Samba": 0.787,
+        "Funk Carioca": 1.304,
+        "Rock": 0.774,
+        "Sertanejo": 0.699,
+        "Gospel/Religioso": 1.34,
         "Romântico": 0.0
       }
     },
@@ -575,32 +579,32 @@
         0.0118
       ],
       [
-        "am",
-        0.0114
-      ],
-      [
-        "que",
-        0.009
-      ],
-      [
         "mar",
         0.0081
       ],
       [
-        "a",
-        0.0075
+        "besta",
+        0.0064
       ],
       [
-        "em",
-        0.0067
+        "sertão",
+        0.0063
       ],
       [
-        "meu",
-        0.0067
+        "samba",
+        0.005
       ],
       [
-        "dm",
-        0.0065
+        "viola",
+        0.0048
+      ],
+      [
+        "quizumba",
+        0.0043
+      ],
+      [
+        "tempo",
+        0.0043
       ]
     ],
     "top_funk_words_vs_mpb": [
@@ -724,6 +728,7 @@
     ],
     "ari": 0.377,
     "purity_pct": 65.0,
+    "chance_purity_pct": 42.9,
     "ncd_min": 0.87,
     "ncd_max": 0.971,
     "clusters": [
