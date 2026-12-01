@@ -335,13 +335,13 @@
     \]
   \end{block}
   \vspace{0.15em}
-  \begin{exampleblock}{2. Em Português Claro (``Intuição'')}
+  \begin{exampleblock}{2. Intuição}
     \textbf{Entropia $H(X)$} é a \textbf{surpresa média por palavra}: o número mínimo de bits (perguntas sim/não) para identificar cada palavra sorteada de forma independente (\textit{i.i.d.}).
   \end{exampleblock}
   \vspace{0.15em}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
-      \begin{exampleblock}{3a. Mini-exemplo: Repetição total}
+      \begin{exampleblock}{3a. Exemplo: Repetição total}
         \footnotesize
         Letra: \textbf{``amor amor amor amor''}\\
         $p(\text{amor}) = 1 \implies H = -1\log_2(1) = \mathbf{0\text{ bits/palavra}}$\\
@@ -349,7 +349,7 @@
       \end{exampleblock}
     \end{column}
     \begin{column}{0.49\textwidth}
-      \begin{exampleblock}{3b. Mini-exemplo: Máxima variedade}
+      \begin{exampleblock}{3b. Exemplo: Máxima variedade}
         \footnotesize
         Letra: \textbf{``sol mar lua céu''}\\
         $p = \frac{1}{4}$ cada $\implies H = -4\cdot\frac{1}{4}\log_2\!\frac{1}{4} = \mathbf{2\text{ bits/palavra}}$\\
@@ -369,11 +369,11 @@
     \]
   \end{block}
   \vspace{0.15em}
-  \begin{exampleblock}{2. Em Português Claro (``Intuição'')}
+  \begin{exampleblock}{2. Intuição}
     \textbf{Huffman} dá códigos curtos às palavras mais comuns, mas esquece a ordem. \textbf{Lempel-Ziv (\texttt{zlib})} aprende blocos e refrões no caminho (compressor universal) e encolhe até o limite real $\mathcal{H}(\mathcal{X})$.
   \end{exampleblock}
   \vspace{0.15em}
-  \begin{exampleblock}{3. Mini-exemplo na tela: \texttt{``cai cai cai pra cá | cai cai cai pra cá''}}
+  \begin{exampleblock}{3. Exemplo na tela: \texttt{``cai cai cai pra cá | cai cai cai pra cá''}}
     \footnotesize
     \begin{columns}[T,onlytextwidth]
       \begin{column}{0.47\textwidth}
@@ -407,7 +407,7 @@
           \end{aligned}
         \]
       \end{block}
-      \begin{exampleblock}{2a. Intuição + Mini-exemplo assimétrico}
+      \begin{exampleblock}{2a. Intuição + Exemplo assimétrico}
         \footnotesize
         \textbf{Intuição:} ``Pedágio em bits extras por usar o dicionário errado.'' \textbf{Alerta:} $D(P \| Q) \neq D(Q \| P)$!\\[0.3em]
         \centering

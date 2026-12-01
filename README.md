@@ -28,8 +28,42 @@ Projeto da disciplina **MAE0552 — Introdução à Teoria da Informação (IME-
    .\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
    ```
 4. **Compilar os slides Beamer (2 passadas para referências/total de páginas):**
-   ```powershell
+   ```bash
    cd slides
    pdflatex -interaction=nonstopmode slides.tex
    pdflatex -interaction=nonstopmode slides.tex
    ```
+   *(Ou use `latexmk -pdf slides.tex`.)*
+
+## Configuração do Ambiente LaTeX
+
+O arquivo `slides/slides.tex` usa `pdflatex` com a classe `beamer` e os pacotes `babel` (`brazil`), `lmodern`, `amsmath`, `amssymb`, `booktabs`, `graphicx`, `tikz` (`pgf`), `xcolor` e `colortbl`.
+
+### Opção 1: TinyTeX (leve, macOS / Linux / Windows)
+
+1. **Instalar o TinyTeX:**
+   - **macOS / Linux:**
+     ```bash
+     curl -sL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+     ```
+     Certifique-se de que `~/.local/bin` (ou `~/Library/TinyTeX/bin/universal-darwin` no macOS) está no seu `PATH`.
+   - **Windows (PowerShell):**
+     ```powershell
+     Invoke-WebRequest -Uri "https://yihui.org/tinytex/install-bin-windows.bat" -OutFile "install-tinytex.bat"
+     .\install-tinytex.bat
+     ```
+
+2. **Atualizar o `tlmgr` e instalar os pacotes necessários:**
+   ```bash
+   tlmgr update --self
+   tlmgr install beamer pgf colortbl translator babel-portuges lm booktabs xcolor amsmath amsfonts
+   ```
+
+### Opção 2: Distribuições Completas
+
+- **macOS:** [MacTeX](https://www.tug.org/mactex/) (`brew install --cask mactex`), ou BasicTeX (`brew install --cask basictex`) seguido do comando `tlmgr install` acima.
+- **Linux (Ubuntu/Debian):**
+  ```bash
+  sudo apt install texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-lang-portuguese texlive-fonts-recommended
+  ```
+- **Windows:** [MiKTeX](https://miktex.org/download) (com instalação automática de pacotes habilitada) ou [TeX Live](https://www.tug.org/texlive/).
