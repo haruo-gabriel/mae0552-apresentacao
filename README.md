@@ -20,9 +20,9 @@ Projeto da disciplina **MAE0552 — Introdução à Teoria da Informação (IME-
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1
-   pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel
+   pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel kagglehub
    ```
-2. **Baixar o dataset do Vagalume (Kaggle)** e colocar `artists-data.csv` e `lyrics-data.csv` em `data/vagalume/`.
+2. **Dataset do Vagalume (Kaggle):** o notebook baixa sozinho na primeira execução (via `kagglehub`, dataset público `neisse/scrapped-lyrics-from-6-genres`, sem login) e copia `artists-data.csv` e `lyrics-data.csv` para `data/vagalume/`. Se preferir, baixe manualmente e coloque os dois arquivos nessa pasta.
 3. **Executar o notebook e gerar as figuras:**
    ```powershell
    .\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
