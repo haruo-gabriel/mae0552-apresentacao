@@ -91,8 +91,8 @@
 \title[Letras Brasileiras via Teoria da Informação]{Letras de música estão ficando mais repetitivas?\\{\large Uma análise brasileira via Teoria da Informação}}
 \subtitle{MAE0552 --- Introdução à Teoria da Informação}
 \author[Equipe MAE0552]{%
-  Fernando Gouveia Lima \quad$\cdot$\quad Francisco Nassif Membrive \quad$\cdot$\quad Gabriel Haruo Hanai Takeuchi\\
-  Gabriela Victor \quad$\cdot$\quad Octavio Gomes Carneiro \quad$\cdot$\quad Pedro Custodio Bonifacio \quad$\cdot$\quad Ulisses Paixao Cordeiro
+  Fernando Gouveia Lima \quad\quad Francisco Nassif Membrive \quad\quad Gabriel Haruo Hanai Takeuchi\\
+  Gabriela Victor \quad Octavio Gomes Carneiro \quad Pedro Custodio Bonifacio \quad Ulisses Paixao Cordeiro
 }
 \institute{Instituto de Matemática e Estatística --- Universidade de São Paulo (IME-USP)}
 \date{2 de dezembro de 2026}
@@ -137,7 +137,7 @@
         \end{itemize}
       \end{block}
       \vspace{0.25em}
-      \begin{exampleblock}{Intuição: Como um arquivo \texttt{.zip} mede repetitividade?}
+      \begin{exampleblock}{Como um \texttt{.zip} mede repetitividade?}
         Se uma letra repete o mesmo refrão várias vezes, o compressor não reescreve tudo: ele cria um atalho (``copie o trecho anterior''). Logo, \textbf{quanto mais repetitiva a letra, mais o arquivo encolhe}.
       \end{exampleblock}
     \end{column}
@@ -158,7 +158,7 @@
       \end{tikzpicture}
       \vspace{0.3em}
       \begin{center}
-        \footnotesize\textbf{Nossa pergunta:} O mesmo padrão aparece na música brasileira --- do Funk Carioca à MPB?
+        \footnotesize\textbf{Nossa pergunta:} O mesmo padrão aparece na música brasileira?
       \end{center}
       \vspace{0.6em}
       {\tiny\raggedright\color{TextDark!70}\textbf{Fonte:} C.~Morris, \textit{Are Pop Lyrics Getting More Repetitive?}, The Pudding, 2017.\\
@@ -211,7 +211,7 @@
           \item \textbf{Origem:} \textit{Song lyrics from 79 musical genres}, de Anderson Neisse (raspado de \texttt{vagalume.com.br}).\\
           {\tiny\href{https://www.kaggle.com/datasets/neisse/scrapped-lyrics-from-6-genres}{\texttt{kaggle.com/datasets/neisse/}}\\
           \href{https://www.kaggle.com/datasets/neisse/scrapped-lyrics-from-6-genres}{\texttt{scrapped-lyrics-from-6-genres}}\par}
-          \item \textbf{\texttt{artists-data.csv}:} 4.168 artistas, popularidade e lista de gêneros (separados por ``\texttt{;}'').
+          \item \textbf{\texttt{artists-data.csv}:} 4.168 artistas, popularidade e lista de gêneros.
           \item \textbf{\texttt{lyrics-data.csv}:} 379.931 letras \textbf{completas} (com acentos, versos e repetições intactos) + idioma detectado.
         \end{itemize}
       \end{block}
@@ -268,14 +268,14 @@
         \footnotesize
         \textbf{Problema:} O formato \texttt{zlib} tem cabeçalho e checksum fixos (6 bytes) + cabeçalho do bloco: um texto vazio já vira 8 bytes.\\
         \vspace{0.3em}
-        \textbf{Impacto:} Em textos minúsculos ($<30$ palavras), $C(x)$ pode ficar até maior que $|x|$!\\
+        \textbf{Impacto:} Em textos minúsculos ($<30$ palavras), $C(x)$ pode ficar até maior que $|x|$.\\
         \vspace{0.3em}
         \textbf{Solução:} Exigir $\ge 30$ palavras e $\ge 150$ caracteres.
       \end{block}
     \end{column}
   \end{columns}
   \vspace{0.35em}
-  \begin{exampleblock}{Regra de ouro da preparação}
+  \begin{exampleblock}{Regra de preparação}
     Limpamos \textbf{ruído técnico}, nunca conteúdo lírico: se uma música repete o refrão 8 vezes, todas as 8 repetições permanecem na base.
   \end{exampleblock}
 \end{frame}
@@ -283,7 +283,7 @@
 % --- SLIDE 6 ---
 % ROTEIRO DE FALA (Pessoa 2 - Francisco):
 % "Aqui está o funil exato da limpeza no nosso notebook: saímos de 379.931 letras brutas, removemos 77 nulos e 23 duplicatas válidas (100 faixas removidas), filtramos 157.392 letras em português, cruzamos com os artistas e aplicamos o corte mínimo de 30 palavras, chegando a 156.210 músicas limpas de 2.348 artistas. Passo agora para o Gabriel explicar a teoria."
-\begin{frame}{Pipeline de Limpeza --- O Funil Exato dos Dados}
+\begin{frame}{Pipeline de Limpeza}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.61\textwidth}
       \renewcommand{\arraystretch}{1.35}
@@ -496,14 +496,14 @@
 \begin{frame}{Cuidado Estatístico: Controle por Tamanho da Letra}
   \begin{exampleblock}{Por que controlar o tamanho da letra?}
     \footnotesize
-    Letras mais longas oferecem mais histórico na janela do \texttt{zlib} e tendem a ter maior $R_c$. Ao comparar dentro da \textbf{mesma faixa de comprimento (100--250 palavras, $n = 76.553$)}, isolamos a repetitividade estrutural do tamanho do texto.
+    Letras mais longas oferecem mais histórico na janela do \texttt{zlib} e tendem a ter maior $R_c$. Ao comparar dentro da \textbf{mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$)}, isolamos a repetitividade estrutural do tamanho do texto.
   \end{exampleblock}
   \vspace{0.15em}
   \begin{center}
     \includegraphics[width=0.90\textwidth,height=0.47\textheight,keepaspectratio]{figs/fig2_comp_vs_tamanho.pdf}
   \end{center}
   \vspace{-0.2em}
-  {\footnotesize\color{NavyUSP}\textbf{Conclusão:} Pop (56,1\%) e Funk Carioca (55,7\%) seguem bem acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%) na faixa controlada. O painel direito mostra 6 dos 13 gêneros; o teste de Kruskal-Wallis usa \textbf{todos os 13} ($H = 1.904{,}5$, $p < 10^{-100}$).}
+  {\footnotesize\color{NavyUSP}\textbf{Conclusão:} Pop (56,1\%) e Funk Carioca (55,7\%) seguem acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%) na faixa controlada. O painel direito mostra 6 dos 13 gêneros; o teste de Kruskal-Wallis usa \textbf{todos os 13} ($H = 1.904{,}5$, $p < 10^{-100}$).}
 \end{frame}
 
 % --- SLIDE 12 ---
