@@ -399,9 +399,9 @@
       \end{column}
       \begin{column}{0.51\textwidth}
         \textbf{Lempel-Ziv / \texttt{zlib} (com memória):}\\
-        Lê a 1ª parte e guarda na janela deslizante (32 KB).\\
+        Lê a 1ª parte e guarda na janela deslizante.\\
         Na 2ª parte, troca o bloco inteiro por \textbf{um ponteiro}:\\
-        \textcolor{RedAlert}{\textbf{$\langle$volte 21 chars, copie 18$\rangle$}} $\implies$ economia extra de refrão!
+        \textcolor{RedAlert}{\textbf{$\langle$volte 21 chars, copie 18$\rangle$}} $\implies$ economia extra
       \end{column}
     \end{columns}
   \end{exampleblock}
@@ -493,7 +493,7 @@
 % --- SLIDE 11 ---
 % ROTEIRO DE FALA (Pessoa 4 - Gabriela):
 % "Um estatístico atento logo perguntaria: será que o Funk ou o Rap só comprimem mais porque as letras têm tamanhos diferentes? Letras maiores dão mais histórico para o zlib! Testamos isso controlando pelo número de palavras. Fixando apenas músicas entre 100 e 250 palavras, Pop e Funk continuam no topo e o teste de Kruskal-Wallis dá p menor que 10 elevado a menos 100. Mas o Rap cai do 3º para o 10º lugar: no caso dele, o tamanho das letras explicava boa parte da compressão."
-\begin{frame}{Cuidado Estatístico: Controle por Tamanho da Letra}
+\begin{frame}{Controle por Tamanho da Letra}
   \begin{exampleblock}{Por que controlar o tamanho da letra?}
     \footnotesize
     Letras mais longas oferecem mais histórico na janela do \texttt{zlib} e tendem a ter maior $R_c$. Ao comparar dentro da \textbf{mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$)}, isolamos a repetitividade estrutural do tamanho do texto.
@@ -509,7 +509,7 @@
 % --- SLIDE 12 ---
 % ROTEIRO DE FALA (Pessoa 4 - Gabriela):
 % "Para tornar esses números concretos, pegamos dois exemplos reais da MPB com pelo menos 80 palavras. De um lado, 'Parabéns' de Caetano Veloso repete o mesmo refrão até atingir 90,7% de compressão — 1.392 bytes viram apenas 129 bytes no zlib! Do outro, 'Ela' de Lô Borges tem versos quase únicos: 487 bytes caem só para 328 bytes, 32,6%. Passo agora para o Octavio."
-\begin{frame}{Olhando Dentro dos Dados: Extremos Reais ($\ge 80$ Palavras)}
+\begin{frame}{Extremos Reais ($\ge 80$ Palavras)}
   \vspace{0.15cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -618,7 +618,7 @@
 % --- SLIDE 16 ---
 % ROTEIRO DE FALA (Pessoa 6 - Pedro):
 % "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero, e o maior choque ocorre ao codificar Funk Carioca usando o dicionário do Gospel: 3,31 bits extras por palavra! Mas atenção: duas metades do mesmo gênero já dão de 0,6 a 1,0 bit, por causa das palavras raras. Então valores nessa faixa, como Romântico com o dicionário do Sertanejo (0,70), não indicam proximidade real."
-\begin{frame}{Quanto Custa Usar o Dicionário Errado? --- Matriz KL}
+\begin{frame}{Quanto Custa Usar o Dicionário Errado? -- Matriz KL}
   \guidebox{A célula $(i, j)$ é $D(P_i \| P_j)$: \textbf{bits extras/palavra} pagos ao codificar o gênero $i$ (linha) usando o código ótimo do gênero $j$ (coluna), com suavização $\alpha = 10^{-4}$ ($|V|=44.603$).}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{0.61\textwidth}
@@ -739,7 +739,7 @@
 % --- SLIDE 20 ---
 % ROTEIRO DE FALA (Pessoa 7 - Ulisses):
 % "Para fechar, resumimos nossas 4 perguntas: Funk e Pop lideram a compressibilidade, e continuam no topo mesmo controlando o tamanho; a diferença entre gerações vem do Pop e do Funk, porque o Sertanejo atual é tão repetitivo quanto os clássicos dos anos 70, ou seja, é mais gênero do que época; a entropia e a KL quantificam o vocabulário e sua assimetria; e o NCD recupera estilos sem supervisão. Reconhecemos três limitações honestas: gênero por artista, coortes escolhidas a dedo que misturam época e gênero, e amostras finitas, que deixam a KL sensível à suavização. No fundo, Entropia, Compressão e KL são três faces da mesma moeda: medir estrutura em bits. Muito obrigado!"
-\begin{frame}{Síntese, Limitações e Lição Final}
+\begin{frame}{Síntese, Limitações e Conclusão Final}
   \renewcommand{\arraystretch}{1.28}
   \begin{table}
     \centering\scriptsize
@@ -759,7 +759,7 @@
   \vspace{0.15em}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.53\textwidth}
-      \begin{block}{3 Limitações Honestas}
+      \begin{block}{Três Limitações}
         \scriptsize
         \begin{enumerate}
           \item Gênero atribuído ao artista, não à música individual.
@@ -769,7 +769,7 @@
       \end{block}
     \end{column}
     \begin{column}{0.45\textwidth}
-      \begin{exampleblock}{Lição Final da Disciplina}
+      \begin{exampleblock}{Conclusão final}
         \footnotesize
         \textbf{Entropia, Compressão e Divergência KL} são três faces da mesma moeda: \textbf{medir estrutura, redundância e previsibilidade em bits}.
       \end{exampleblock}
