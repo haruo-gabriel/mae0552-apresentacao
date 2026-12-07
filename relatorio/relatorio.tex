@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
 \usepackage{lmodern}
-\usepackage[top=1.1cm,bottom=1.1cm,left=1.45cm,right=1.45cm]{geometry}
+\usepackage[top=1.0cm,bottom=1.05cm,left=1.4cm,right=1.4cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -194,21 +194,21 @@ Calculamos $R_c$ para todas as 156.210 faixas e analisamos os 13 maiores gênero
     Forró             & 10.664 & 46,54 & 49,73 & 40,20--57,79 & 51,29 \\
     \rowcolor{LightSlate}
     Sertanejo         & 24.226 & 46,29 & 50,14 & 41,46--57,91 & 47,92 \\
-    \rowcolor{LightSlate}
     Gospel/Religioso  & 31.030 & 46,17 & 48,32 & 40,06--55,47 & 49,28 \\
-    MPB               & 12.711 & 45,80 & 47,59 & 39,43--54,47 & 49,49 \\
     \rowcolor{LightSlate}
+    MPB               & 12.711 & 45,80 & 47,59 & 39,43--54,47 & 49,49 \\
     Samba             &  7.405 & 43,86 & 46,97 & 38,17--54,02 & 47,52 \\
+    \rowcolor{LightSlate}
     Pagode            &  4.241 & 43,76 & 48,14 & 39,20--54,62 & 45,67 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Como letras mais longas oferecem um histórico maior na janela do \texttt{zlib} e tendem a apresentar maior $R_c$, realizamos um controle restringindo a análise à mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$; Figura~\ref{fig:p1_tamanho}). A diferença entre os 13 gêneros mantém-se altamente significativa (Kruskal-Wallis $H = 1.904{,}5$, $p < 10^{-100}$): \textbf{Pop} (\textbf{56,1\%}) e \textbf{Funk Carioca} (\textbf{55,7\%}) permanecem no topo, acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9%). O achado mais revelador do controle é que o \textbf{Rap cai do 3º para o 10º lugar} (de 52,6\% para 48,3\%), evidenciando que o comprimento longo das letras de Rap explicava grande parte de sua compressibilidade bruta. Ainda assim, a variabilidade intragênero é expressiva: dentro da própria MPB (entre faixas com $\ge 80$ palavras), \textit{Parabéns}, de Caetano Veloso (261 palavras; 1.392~bytes comprimidos para 129~bytes), alcança $R_c = 90{,}7\%$ devido à repetição contínua do refrão, enquanto \textit{Ela}, de Lô Borges (100 palavras; 487~bytes comprimidos para 328~bytes), registra apenas $R_c = 32{,}6\%$ por apresentar narrativa quase sem repetições.
+Como letras mais longas oferecem um histórico maior na janela do \texttt{zlib} e tendem a apresentar maior $R_c$, realizamos um controle restringindo a análise à mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$; Figura~\ref{fig:p1_tamanho}). A diferença entre os 13 gêneros mantém-se altamente significativa (Kruskal-Wallis $H = 1.904{,}5$, $p < 10^{-100}$): \textbf{Pop} (\textbf{56,1\%}) e \textbf{Funk Carioca} (\textbf{55,7\%}) permanecem no topo, acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%). O achado mais revelador do controle é que o \textbf{Rap cai do 3º para o 10º lugar} (de 52,6\% para 48,3\%), evidenciando que o comprimento longo das letras de Rap explicava grande parte de sua compressibilidade bruta. Ainda assim, a variabilidade intragênero é expressiva: dentro da própria MPB (entre faixas com $\ge 80$ palavras), \textit{Parabéns}, de Caetano Veloso (261 palavras; 1.392~bytes comprimidos para 129~bytes), alcança $R_c = 90{,}7\%$ devido à repetição contínua do refrão, enquanto \textit{Ela}, de Lô Borges (100 palavras; 487~bytes comprimidos para 328~bytes), registra apenas $R_c = 32{,}6\%$ por apresentar narrativa quase sem repetições.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.62\linewidth]{fig2_comp_vs_tamanho.pdf}
+  \includegraphics[width=0.60\linewidth]{fig2_comp_vs_tamanho.pdf}
   \caption{Controle por comprimento da letra: mediana de $R_c$ por faixa de palavras (esquerda) e distribuição na faixa controlada de 100--250 palavras para 6 gêneros ilustrativos (direita). O teste de Kruskal-Wallis ($H = 1.904{,}5$, $p < 10^{-100}$) engloba todos os 13 gêneros.}
   \label{fig:p1_tamanho}
 \end{figure}
@@ -228,7 +228,7 @@ Logo, o aumento observado na coorte contemporânea reflete essencialmente um \te
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.56\linewidth]{fig4_artistas_geracoes.pdf}
+  \includegraphics[width=0.52\linewidth]{fig4_artistas_geracoes.pdf}
   \caption{Mediana e intervalo interquartil ($Q_{25}$--$Q_{75}$) de $R_c$ para os 18 artistas das duas coortes geracionais.}
   \label{fig:p2_artistas}
 \end{figure}
@@ -271,13 +271,13 @@ A Tabela~\ref{tab:p3_bits} apresenta as medidas de complexidade lexical e de car
 
 Na Figura~\ref{fig:p3_kl}, a matriz de Divergência KL ($|V| = 44.603$, $\alpha = 10^{-4}$) quantifica o custo de codificar o gênero $i$ (linha) usando o dicionário do gênero $j$ (coluna). A diagonal é nula ($0{,}00$), e o maior descompasso ocorre ao codificar \textbf{Funk Carioca} com o dicionário do \textbf{Gospel/Religioso} (\textbf{3,31~bits extras/palavra}; o inverso custa 2,32~bits). Contudo, duas cautelas metodológicas são essenciais na leitura dessa matriz:
 \begin{itemize}
-  \item \textbf{Piso de ruído amostral:} dividir um \textit{mesmo} gênero em duas metades de amostra já produz $D(P\|Q)$ entre \textbf{0,6 e 1,0~bit/palavra} devido a palavras raras presentes em apenas uma metade. Portanto, valores nessa faixa --- como $D(\text{Romântico} \| \text{Sertanejo}) = 0{,}70$~bit/palavra --- não devem ser interpretados como proximidade lexical real.
+  \item \textbf{Piso de ruído amostral:} dividir um \textit{mesmo} gênero em duas metades disjuntas de faixas já produz $D(P\|Q)$ entre \textbf{0,57 e 0,98~bit/palavra} devido a palavras raras presentes em apenas uma metade. Portanto, valores nessa faixa --- como $D(\text{Romântico} \| \text{Sertanejo}) = 0{,}70$~bit/palavra --- não devem ser interpretados como proximidade lexical real.
   \item \textbf{Assimetria e sensibilidade à suavização $\alpha$:} a assimetria $D(\text{Funk}\|\text{MPB}) = \mathbf{2{,}20}$ vs.\ $D(\text{MPB}\|\text{Funk}) = \mathbf{1{,}96}$~bits/palavra é robusta à suavização (mantendo a mesma direção com $\alpha = 1$: 0,64 vs.\ 0,52), sendo explicada por termos fortemente característicos do Funk raros na MPB (\texttt{mc}, \texttt{tá}, \texttt{nois}, \texttt{dj}, \texttt{bonde}, \texttt{senta}, \texttt{bumbum}) e da MPB raros no Funk (\texttt{amor}, \texttt{mar}, \texttt{besta}, \texttt{sertão}, \texttt{samba}, \texttt{viola}, \texttt{tempo}). Já a grande assimetria observada entre Rap e Gospel com $\alpha = 10^{-4}$ ($D(\text{Rap}\|\text{Gospel}) = 2{,}77$ vs.\ $1{,}67$) decorre quase inteiramente de palavras ausentes no dicionário alvo e desaparece sob $\alpha = 1$ (0,65 vs.\ 0,66). Logo, devem-se comparar direções robustas e ordens de grandeza, não o valor exato em bits.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.43\linewidth]{fig6_kl_heatmap.pdf}
+  \includegraphics[width=0.39\linewidth]{fig6_kl_heatmap.pdf}
   \caption{Matriz de Divergência de Kullback-Leibler $D(P_i \| P_j)$ em bits/palavra ($\alpha = 10^{-4}$, $|V| = 44.603$).}
   \label{fig:p3_kl}
 \end{figure}
@@ -288,14 +288,14 @@ Para testar se um compressor puramente sintático recupera estilos musicais sem 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.55\linewidth]{fig7_ncd_dendrograma_corte.png}
-  \caption{Dendrograma hierárquico UPGMA via NCD em blocos de 15~KB por artista, com linha tracejada indicando o corte em 5 agrupamentos.}
+  \includegraphics[width=0.50\linewidth]{fig7_ncd_dendrograma.pdf}
+  \caption{Dendrograma hierárquico UPGMA via NCD em blocos de 15~KB por artista, com linha tracejada indicando o corte em 5 agrupamentos ($\text{NCD} \approx 0{,}943$).}
   \label{fig:p4_ncd}
 \end{figure}
 
 Sem acesso aos gêneros reais, o particionamento em 5 grupos atingiu \textbf{pureza de 65,0\%} (13 de 20 artistas; o acaso por permutação aleatória é de aproximadamente 42,9\%, pois dois agrupamentos são unitários) e \textbf{Adjusted Rand Index (ARI) de 0,377} (onde 0,0 corresponde ao acaso). Todos os 4 artistas de \textbf{Gospel/Religioso} (Padre Zezinho, Diante do Trono, Harpa Cristã e Shirley Carvalhaes) agruparam-se em um ramo 100\% puro, e 3 dos 4 representantes do \textbf{Funk Carioca} (Ludmilla, Mc Daleste e Mc Livinho) formaram um bloco próprio. Mr.\ Catra e Haikaiss ficaram isolados em agrupamentos unitários, enquanto MPB (4), Sertanejo clássico (4) e os demais artistas de Rap (3) misturaram-se no ramo central --- possivelmente (hipótese não testada) por compartilharem maior proporção de vocabulário cotidiano da língua portuguesa.
 
-Como os blocos de 15~KB representam apenas uma amostra das letras de cada artista, repetimos o sorteio das faixas cinco vezes: o ARI global oscilou de \textbf{0,11 a 0,66}, refletindo sensibilidade do corte hierárquico à amostra selecionada. Contudo, uma regularidade local manteve-se consistente em todos os sorteios: o vizinho mais próximo (1-NN) de cada artista pertenceu ao mesmo gênero em \textbf{60\% a 90\%} dos casos (muito acima do valor esperado ao acaso, $3/19 \approx 16\%$), demonstrando que o casamento de bytes do \texttt{zlib} detecta assinaturas estilísticas reais.
+Como os blocos de 15~KB representam apenas uma amostra das letras de cada artista, repetimos o sorteio das faixas cinco vezes (sementes fixas): o ARI global oscilou de \textbf{0,044 a 0,377}, refletindo sensibilidade do corte hierárquico à amostra selecionada. Contudo, uma regularidade local manteve-se consistente em todos os sorteios: o vizinho mais próximo (1-NN) de cada artista pertenceu ao mesmo gênero em \textbf{65\% a 85\%} dos casos (muito acima do valor esperado ao acaso, $3/19 \approx 15{,}8\%$), demonstrando que o casamento de bytes do \texttt{zlib} detecta assinaturas estilísticas reais.
 
 % ==============================================================================
 \section{Síntese, Limitações e Ameaças à Validade}
@@ -307,7 +307,7 @@ Quatro limitações principais delimitam a interpretação desses achados:
 \begin{enumerate}
   \item \textbf{Granularidade do rótulo de gênero:} no Vagalume, o gênero é atribuído ao artista, e não à faixa individual; artistas com repertórios híbridos herdam um único \texttt{PrimaryGenre}.
   \item \textbf{Mistura entre época e gênero na P2:} a ausência de ano de lançamento obrigou o uso de coortes selecionadas manualmente com apenas 18 artistas, nas quais mudanças temporais e de gênero se sobrepõem.
-  \item \textbf{Amostras finitas e dependência de hiperparâmetros:} letras individuais são curtas frente ao limite assintótico $\mathcal{H}(\mathcal{X})$ e restritas à janela de 32~KB do \texttt{zlib}; a Divergência KL apresenta piso de ruído de 0,6--1,0~bit e depende da suavização $\alpha$; e o corte da árvore NCD varia conforme o sorteio dos blocos de 15~KB.
+  \item \textbf{Amostras finitas e dependência de hiperparâmetros:} letras individuais são curtas frente ao limite assintótico $\mathcal{H}(\mathcal{X})$ e restritas à janela de 32~KB do \texttt{zlib}; a Divergência KL apresenta piso de ruído de 0,57--0,98~bit e depende da suavização $\alpha$; e o corte da árvore NCD varia conforme o sorteio dos blocos de 15~KB.
   \item \textbf{Hipóteses qualitativas não testadas:} interpretações estilísticas --- como maior narratividade no sertanejo de Marília Mendonça e Henrique e Juliano ou sobreposição de vocabulário cotidiano no ramo central do dendrograma --- permanecem como hipóteses exploratórias.
 \end{enumerate}
 

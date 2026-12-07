@@ -213,6 +213,12 @@
     "artist_level_70s_median": 46.49,
     "artist_level_atual_median": 64.16,
     "artist_level_mw_p": 0.026646556058320763,
+    "artist_level_pop_funk_median": 67.93,
+    "artist_level_pop_funk_mw_u": 40.0,
+    "artist_level_pop_funk_mw_p": 0.001998001998001998,
+    "artist_level_sertanejo_median": 49.37,
+    "artist_level_sertanejo_mw_u": 25.0,
+    "artist_level_sertanejo_mw_p": 0.5394605394605395,
     "artists_ranking": [
       {
         "artist": "Ludmilla",
@@ -640,7 +646,158 @@
         "bumbum",
         0.0141
       ]
-    ]
+    ],
+    "alpha_alt": 1.0,
+    "kl_matrix_alpha1": {
+      "Rap": {
+        "Rap": 0.0,
+        "MPB": 0.401,
+        "Samba": 0.423,
+        "Funk Carioca": 0.376,
+        "Rock": 0.35,
+        "Sertanejo": 0.435,
+        "Gospel/Religioso": 0.647,
+        "Romântico": 0.443
+      },
+      "MPB": {
+        "Rap": 0.372,
+        "MPB": 0.0,
+        "Samba": 0.204,
+        "Funk Carioca": 0.516,
+        "Rock": 0.226,
+        "Sertanejo": 0.277,
+        "Gospel/Religioso": 0.486,
+        "Romântico": 0.246
+      },
+      "Samba": {
+        "Rap": 0.424,
+        "MPB": 0.21,
+        "Samba": 0.0,
+        "Funk Carioca": 0.496,
+        "Rock": 0.308,
+        "Sertanejo": 0.295,
+        "Gospel/Religioso": 0.559,
+        "Romântico": 0.28
+      },
+      "Funk Carioca": {
+        "Rap": 0.43,
+        "MPB": 0.637,
+        "Samba": 0.575,
+        "Funk Carioca": 0.0,
+        "Rock": 0.603,
+        "Sertanejo": 0.581,
+        "Gospel/Religioso": 0.935,
+        "Romântico": 0.617
+      },
+      "Rock": {
+        "Rap": 0.304,
+        "MPB": 0.218,
+        "Samba": 0.278,
+        "Funk Carioca": 0.464,
+        "Rock": 0.0,
+        "Sertanejo": 0.278,
+        "Gospel/Religioso": 0.469,
+        "Romântico": 0.231
+      },
+      "Sertanejo": {
+        "Rap": 0.392,
+        "MPB": 0.252,
+        "Samba": 0.239,
+        "Funk Carioca": 0.464,
+        "Rock": 0.275,
+        "Sertanejo": 0.0,
+        "Gospel/Religioso": 0.518,
+        "Romântico": 0.174
+      },
+      "Gospel/Religioso": {
+        "Rap": 0.66,
+        "MPB": 0.557,
+        "Samba": 0.571,
+        "Funk Carioca": 0.849,
+        "Rock": 0.545,
+        "Sertanejo": 0.571,
+        "Gospel/Religioso": 0.0,
+        "Romântico": 0.533
+      },
+      "Romântico": {
+        "Rap": 0.388,
+        "MPB": 0.214,
+        "Samba": 0.225,
+        "Funk Carioca": 0.464,
+        "Rock": 0.21,
+        "Sertanejo": 0.159,
+        "Gospel/Religioso": 0.44,
+        "Romântico": 0.0
+      }
+    },
+    "kl_alpha1_pairs": {
+      "funk_mpb": 0.637,
+      "mpb_funk": 0.516,
+      "rap_gospel": 0.647,
+      "gospel_rap": 0.66
+    },
+    "split_half_kl": {
+      "records": [
+        {
+          "genre": "Rap",
+          "n_tokens_half": 200000,
+          "d_12": 0.981,
+          "d_21": 0.925,
+          "mean": 0.953
+        },
+        {
+          "genre": "MPB",
+          "n_tokens_half": 200000,
+          "d_12": 0.902,
+          "d_21": 0.896,
+          "mean": 0.899
+        },
+        {
+          "genre": "Samba",
+          "n_tokens_half": 200000,
+          "d_12": 0.805,
+          "d_21": 0.792,
+          "mean": 0.799
+        },
+        {
+          "genre": "Funk Carioca",
+          "n_tokens_half": 200000,
+          "d_12": 0.946,
+          "d_21": 0.941,
+          "mean": 0.943
+        },
+        {
+          "genre": "Rock",
+          "n_tokens_half": 200000,
+          "d_12": 0.884,
+          "d_21": 0.894,
+          "mean": 0.889
+        },
+        {
+          "genre": "Sertanejo",
+          "n_tokens_half": 200000,
+          "d_12": 0.687,
+          "d_21": 0.671,
+          "mean": 0.679
+        },
+        {
+          "genre": "Gospel/Religioso",
+          "n_tokens_half": 200000,
+          "d_12": 0.572,
+          "d_21": 0.609,
+          "mean": 0.591
+        },
+        {
+          "genre": "Romântico",
+          "n_tokens_half": 200000,
+          "d_12": 0.652,
+          "d_21": 0.631,
+          "mean": 0.641
+        }
+      ],
+      "min_bits": 0.572,
+      "max_bits": 0.981
+    }
   },
   "q4": {
     "bytes_per_artist": 15000,
@@ -731,6 +888,7 @@
     "chance_purity_pct": 42.9,
     "ncd_min": 0.87,
     "ncd_max": 0.971,
+    "cut_threshold": 0.943,
     "clusters": [
       {
         "Artist": "Mc Daleste",
@@ -832,6 +990,40 @@
         "Genre": "Rap",
         "Cluster": 5
       }
-    ]
+    ],
+    "sensitivity_5_draws": {
+      "runs": [
+        {
+          "seed": 42,
+          "ari": 0.377,
+          "nn1_acc_pct": 75.0
+        },
+        {
+          "seed": 142,
+          "ari": 0.315,
+          "nn1_acc_pct": 75.0
+        },
+        {
+          "seed": 242,
+          "ari": 0.044,
+          "nn1_acc_pct": 85.0
+        },
+        {
+          "seed": 342,
+          "ari": 0.092,
+          "nn1_acc_pct": 65.0
+        },
+        {
+          "seed": 442,
+          "ari": 0.243,
+          "nn1_acc_pct": 80.0
+        }
+      ],
+      "ari_min": 0.044,
+      "ari_max": 0.377,
+      "nn1_min_pct": 65.0,
+      "nn1_max_pct": 85.0,
+      "nn1_chance_pct": 15.8
+    }
   }
 }

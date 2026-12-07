@@ -17,16 +17,28 @@ Projeto da disciplina **MAE0552 — Introdução à Teoria da Informação (IME-
 ## Como Reproduzir
 
 1. **Ambiente Python (`.venv`):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel kagglehub
-   ```
+   - **macOS / Linux:**
+     ```bash
+     python3 -m venv .venv
+     source .venv/bin/activate
+     pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel kagglehub
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     pip install pandas numpy scipy matplotlib seaborn scikit-learn jupyterlab nbconvert nbformat ipykernel kagglehub
+     ```
 2. **Dataset do Vagalume (Kaggle):** o notebook baixa sozinho na primeira execução (via `kagglehub`, dataset público `neisse/scrapped-lyrics-from-6-genres`, sem login) e copia `artists-data.csv` e `lyrics-data.csv` para `data/vagalume/`. Se preferir, baixe manualmente e coloque os dois arquivos nessa pasta.
 3. **Executar o notebook e gerar as figuras:**
-   ```powershell
-   .\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
-   ```
+   - **macOS / Linux:**
+     ```bash
+     .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     .\.venv\Scripts\jupyter.exe nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=600 analysis.ipynb
+     ```
 4. **Compilar os slides Beamer (2 passadas para referências/total de páginas):**
    ```bash
    cd slides

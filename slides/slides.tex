@@ -617,7 +617,7 @@
 
 % --- SLIDE 16 ---
 % ROTEIRO DE FALA (Pessoa 6 - Pedro):
-% "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero, e o maior choque ocorre ao codificar Funk Carioca usando o dicionário do Gospel: 3,31 bits extras por palavra! Mas atenção: duas metades do mesmo gênero já dão de 0,6 a 1,0 bit, por causa das palavras raras. Então valores nessa faixa, como Romântico com o dicionário do Sertanejo (0,70), não indicam proximidade real."
+% "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero, e o maior choque ocorre ao codificar Funk Carioca usando o dicionário do Gospel: 3,31 bits extras por palavra! Mas atenção: duas metades do mesmo gênero já dão de 0,57 a 0,98 bit, por causa das palavras raras. Então valores nessa faixa, como Romântico com o dicionário do Sertanejo (0,70), não indicam proximidade real."
 \begin{frame}{Quanto Custa Usar o Dicionário Errado? -- Matriz KL}
   \guidebox{A célula $(i, j)$ é $D(P_i \| P_j)$: \textbf{bits extras/palavra} pagos ao codificar o gênero $i$ (linha) usando o código ótimo do gênero $j$ (coluna), com suavização $\alpha = 10^{-4}$ ($|V|=44.603$).}
   \begin{columns}[c,onlytextwidth]
@@ -630,7 +630,7 @@
         \begin{itemize}
           \item \textbf{Diagonal = 0,00:} dicionário certo tem custo extra zero.
           \item \textbf{Maior distância:} codificar \textbf{Funk Carioca} com o dicionário do \textbf{Gospel} custa \textbf{3,31 bits extras/palavra} (o inverso custa 2,32).
-          \item \textbf{Piso de ruído:} duas metades do \textit{mesmo} gênero já dão \textbf{0,6--1,0 bit/palavra} (palavras raras que aparecem numa amostra e não na outra). Valores nessa faixa, como Romântico $\to$ Sertanejo (0,70), \textbf{não} indicam proximidade real.
+          \item \textbf{Piso de ruído:} duas metades do \textit{mesmo} gênero já dão \textbf{0,57--0,98 bit/palavra} (palavras raras que aparecem numa amostra e não na outra). Valores nessa faixa, como Romântico $\to$ Sertanejo (0,70), \textbf{não} indicam proximidade real.
         \end{itemize}
       \end{block}
     \end{column}
@@ -688,13 +688,13 @@
 \begin{frame}{Pergunta 4: Agrupando Artistas Só com Compressão (NCD)}
   \guidebox{Cada um dos 20 artistas (5 gêneros) vira um bloco exato de \textbf{15 KB} (cabe na janela de 32 KB do \texttt{zlib} ao concatenar $x+y$). Calculamos $\text{NCD}(x,y)$ \textbf{sem informar o gênero ao algoritmo}.}
   \begin{center}
-    \includegraphics[width=0.95\textwidth,height=0.66\textheight,keepaspectratio]{figs/fig7_ncd_dendrograma_corte.png}
+    \includegraphics[width=0.95\textwidth,height=0.66\textheight,keepaspectratio]{figs/fig7_ncd_dendrograma.pdf}
   \end{center}
 \end{frame}
 
 % --- SLIDE 19 ---
 % ROTEIRO DE FALA (Pessoa 7 - Ulisses):
-% "E o que o compressor aprendeu sem entender uma única palavra? Cortando a árvore em 5 grupos, atingimos 65% de pureza — bem acima dos ~43% esperados por permutação aleatória — e ARI de 0,377! Reparem que os 4 artistas Gospel formam um ramo 100% puro, e 3 dos 4 artistas de Funk Carioca (Ludmilla, Mc Daleste, Mc Livinho) também se isolam juntos. Já MPB, Sertanejo clássico e Rap ficam próximos na árvore; nossa hipótese, não testada, é que compartilham mais português cotidiano. Um cuidado: esses números dependem de quais músicas entram nos blocos de 15 KB. Repetindo o sorteio 5 vezes, o ARI variou de 0,11 a 0,66. O que se mantém é que o vizinho mais próximo de cada artista é do mesmo gênero em 60 a 90% dos casos, contra cerca de 16% por acaso."
+% "E o que o compressor aprendeu sem entender uma única palavra? Cortando a árvore em 5 grupos, atingimos 65% de pureza — bem acima dos ~43% esperados por permutação aleatória — e ARI de 0,377! Reparem que os 4 artistas Gospel formam um ramo 100% puro, e 3 dos 4 artistas de Funk Carioca (Ludmilla, Mc Daleste, Mc Livinho) também se isolam juntos. Já MPB, Sertanejo clássico e Rap ficam próximos na árvore; nossa hipótese, não testada, é que compartilham mais português cotidiano. Um cuidado: esses números dependem de quais músicas entram nos blocos de 15 KB. Repetindo o sorteio 5 vezes, o ARI variou de 0,044 a 0,377. O que se mantém é que o vizinho mais próximo de cada artista é do mesmo gênero em 65 a 85% dos casos, contra cerca de 15,8% por acaso."
 \begin{frame}{O Que o Compressor ``Aprendeu'' Sem Entender Português?}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -727,8 +727,8 @@
       \begin{alertblock}{Cuidado: Varia com o Sorteio}
         \footnotesize
         \begin{itemize}
-          \item Repetindo o sorteio dos blocos de 15 KB 5 vezes, o ARI variou de \textbf{0,11 a 0,66}.
-          \item \textbf{O que se mantém:} o vizinho mais próximo de cada artista é do mesmo gênero em \textbf{60--90\%} dos casos (acaso $\approx 16\%$).
+          \item Repetindo o sorteio dos blocos de 15 KB 5 vezes, o ARI variou de \textbf{0,044 a 0,377}.
+          \item \textbf{O que se mantém:} o vizinho mais próximo de cada artista é do mesmo gênero em \textbf{65--85\%} dos casos (acaso $\approx 15{,}8\%$).
         \end{itemize}
         \color{GreenIntuition}\textit{Lição: só com casamento de bytes, o \texttt{zlib} já detecta assinatura de gênero.}
       \end{alertblock}
@@ -751,8 +751,8 @@
       1. Gênero mais repetitivo & Taxa $R_c$ (LZ/\texttt{zlib}) & \textbf{Funk Carioca} (57,3\%) e \textbf{Pop} lideram; controlando o tamanho, Pop (56,1\%) e Funk (55,7\%) seguem no topo, MPB/Samba/Pagode embaixo ($p < 10^{-100}$). \\
       2. Anos 70 vs.\ Atual & $R_c$ + Mann-Whitney & Salto de \textbf{+9,4 p.p.} vem do \textbf{Pop/Funk} (67,9\% vs.\ 46,5\% por artista, $p=0{,}002$); Sertanejo atual $\approx$ anos 70 ($p=0{,}54$). \textbf{Efeito de gênero, não de época.} \\
       \rowcolor{LightSlate}
-      3. Bits/palavra e KL & $H$, Huffman, $H_{\text{char}}$, KL & $H \le L^* < H+1$ verificado; memória de 1 char corta $\sim$0,9 bit; KL revela assimetria ($D(\text{Funk}\|\text{MPB}) = 2{,}20$ vs.\ $1{,}96$), mas depende da suavização (piso de ruído: 0,6--1,0). \\
-      4. Agrupamento NCD & NCD (15 KB) + UPGMA & Sem ler rótulos, o vizinho mais próximo é do mesmo gênero em \textbf{60--90\%} dos casos (acaso $\approx 16\%$); pureza de 65\% e ARI de 0,38 neste sorteio, mas variam com as músicas sorteadas. \\
+      3. Bits/palavra e KL & $H$, Huffman, $H_{\text{char}}$, KL & $H \le L^* < H+1$ verificado; memória de 1 char corta $\sim$0,9 bit; KL revela assimetria ($D(\text{Funk}\|\text{MPB}) = 2{,}20$ vs.\ $1{,}96$), mas depende da suavização (piso de ruído: 0,57--0,98). \\
+      4. Agrupamento NCD & NCD (15 KB) + UPGMA & Sem ler rótulos, o vizinho mais próximo é do mesmo gênero em \textbf{65--85\%} dos casos (acaso $\approx 15{,}8\%$); pureza de 65\% e ARI de 0,377 neste sorteio, mas variam com as músicas sorteadas. \\
       \bottomrule
     \end{tabular}
   \end{table}
