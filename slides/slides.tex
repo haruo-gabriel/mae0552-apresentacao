@@ -508,8 +508,8 @@
 
 % --- SLIDE 12 ---
 % ROTEIRO DE FALA (Pessoa 4 - Gabriela):
-% "Para tornar esses números concretos, pegamos dois exemplos reais da MPB com pelo menos 80 palavras. De um lado, 'Parabéns' de Caetano Veloso repete o mesmo refrão até atingir 90,7% de compressão — 1.392 bytes viram apenas 129 bytes no zlib! Do outro, 'Ela' de Lô Borges tem versos quase únicos: 487 bytes caem só para 328 bytes, 32,6%. Passo agora para o Octavio."
-\begin{frame}{Extremos Reais ($\ge 80$ Palavras)}
+% "Para tornar esses números concretos, pegamos dois exemplos contrastantes reais da MPB (entre 100 e 450 palavras, filtrando spam de título). De um lado, 'Parabéns' de Caetano Veloso repete o mesmo refrão até atingir 90,7% de compressão — 1.392 bytes viram apenas 129 bytes no zlib! Do outro, 'Ela' de Lô Borges tem versos quase únicos: 487 bytes caem só para 328 bytes, 32,6%. Passo agora para o Octavio."
+\begin{frame}{Exemplos Contrastantes na MPB (100--450 Palavras)}
   \vspace{0.15cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -617,7 +617,7 @@
 
 % --- SLIDE 16 ---
 % ROTEIRO DE FALA (Pessoa 6 - Pedro):
-% "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero, e o maior choque ocorre ao codificar Funk Carioca usando o dicionário do Gospel: 3,31 bits extras por palavra! Mas atenção: duas metades do mesmo gênero já dão de 0,57 a 0,98 bit, por causa das palavras raras. Então valores nessa faixa, como Romântico com o dicionário do Sertanejo (0,70), não indicam proximidade real."
+% "Agora medimos o 'preço do modelo errado' com a matriz de Divergência KL sobre o vocabulário união de 44.603 palavras (com suavização de Lidstone alpha = 10^-4 para evitar divisão por zero). A célula (i, j) mostra quantos bits extras por palavra pagamos ao codificar o gênero da linha i usando o dicionário da coluna j. Notem que a diagonal é zero, e o maior choque ocorre ao codificar Funk Carioca usando o dicionário do Gospel: 3,31 bits extras por palavra! Mas atenção: duas metades do mesmo gênero já dão de 0,57 a 0,98 bit, por causa das palavras raras. Então valores nessa faixa, como Romântico com o dicionário do Sertanejo (0,70), ficam no nível do próprio ruído: mostram alta proximidade, mas não permitem ler 0,70 literalmente como distância pura nem ranquear diferenças pequenas abaixo desse piso."
 \begin{frame}{Quanto Custa Usar o Dicionário Errado? -- Matriz KL}
   \guidebox{A célula $(i, j)$ é $D(P_i \| P_j)$: \textbf{bits extras/palavra} pagos ao codificar o gênero $i$ (linha) usando o código ótimo do gênero $j$ (coluna), com suavização $\alpha = 10^{-4}$ ($|V|=44.603$).}
   \begin{columns}[c,onlytextwidth]
@@ -630,7 +630,7 @@
         \begin{itemize}
           \item \textbf{Diagonal = 0,00:} dicionário certo tem custo extra zero.
           \item \textbf{Maior distância:} codificar \textbf{Funk Carioca} com o dicionário do \textbf{Gospel} custa \textbf{3,31 bits extras/palavra} (o inverso custa 2,32).
-          \item \textbf{Piso de ruído:} duas metades do \textit{mesmo} gênero já dão \textbf{0,57--0,98 bit/palavra} (palavras raras que aparecem numa amostra e não na outra). Valores nessa faixa, como Romântico $\to$ Sertanejo (0,70), \textbf{não} indicam proximidade real.
+          \item \textbf{Piso de ruído:} duas metades do \textit{mesmo} gênero já dão \textbf{0,57--0,98 bit/palavra} (palavras raras que só aparecem numa amostra). Valores nessa faixa, como Romântico $\to$ Sertanejo (0,70), ficam \textbf{no piso de ruído}: indicam alta proximidade, sem separar diferenças finas abaixo desse patamar.
         \end{itemize}
       \end{block}
     \end{column}
@@ -658,7 +658,7 @@
     \begin{column}{0.49\textwidth}
       \begin{alertblock}{Cuidado: a magnitude depende da suavização}
         \footnotesize
-        Palavras ausentes no dicionário recebem probabilidade $\approx \alpha$, então o custo delas é definido pela escolha de $\alpha$.\\[0.35em]
+        Palavras ausentes no dicionário ganham um peso pequeno controlado por $\alpha$, que define o custo delas na KL.\\[0.35em]
         \centering
         \begin{tabular}{lcc}
           \toprule

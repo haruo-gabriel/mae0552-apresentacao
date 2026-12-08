@@ -82,7 +82,7 @@
 \section{Introdução e Perguntas de Pesquisa}
 % ==============================================================================
 
-Em um estudo influente sobre a indústria fonográfica norte-americana, Colin Morris~\cite{morris2017} analisou 15.000 canções da \textit{Billboard Hot 100} (1958--2017) utilizando o algoritmo de compressão Lempel-Ziv e mostrou que as letras de 2014 comprimem \textbf{22\% mais eficientemente} do que as de 1960 --- isto é, o arquivo comprimido fica 22\% menor. A intuição por trás desse resultado é direta: quando um compressor como o \texttt{.zip} (\texttt{zlib}) processa uma letra com refrões e versos recorrentes, ele evita reescrever os trechos repetidos e os substitui por ponteiros curtos para ocorrências anteriores (por exemplo, reduzir ``\texttt{Olha a onda, olha a onda, olha a onda, olha a onda!}'' a uma única cópia seguida de um ponteiro de repetição encolhe o arquivo em cerca de 43\%). Quanto maior a economia de bytes obtida pelo compressor, maior a redundância e a previsibilidade estrutural do texto.
+Em um estudo influente sobre a indústria fonográfica norte-americana, Colin Morris~\cite{morris2017} analisou 15.000 canções da \textit{Billboard Hot 100} (1958--2017) utilizando o algoritmo de compressão Lempel-Ziv e mostrou que as letras de 2014 comprimem \textbf{22\% mais eficientemente} do que as de 1960 --- isto é, o arquivo comprimido fica 22\% menor. A intuição por trás desse resultado é direta: quando um compressor como o \texttt{.zip} (\texttt{zlib}) processa uma letra com refrões e versos recorrentes, ele evita reescrever os trechos repetidos e os substitui por ponteiros curtos para ocorrências anteriores (por exemplo, reduzir ``\texttt{Olha a onda, olha a onda, olha a onda, olha a onda!}'' a uma única cópia seguida de um ponteiro de repetição encolhe o arquivo em cerca de 51\%). Quanto maior a economia de bytes obtida pelo compressor, maior a redundância e a previsibilidade estrutural do texto.
 
 Neste relatório, investigamos se o mesmo padrão se manifesta na música brasileira e como diferentes gêneros se distinguem em termos de conteúdo informacional. A partir de uma base curada de \textbf{156.210 letras em português de 2.348 artistas}, respondemos a quatro perguntas empíricas, cada uma pareada a uma ferramenta clássica da Teoria da Informação:
 \begin{enumerate}\setlength{\itemsep}{2pt}
@@ -96,7 +96,7 @@ Neste relatório, investigamos se o mesmo padrão se manifesta na música brasil
 \section{Base de Dados e Metodologia}
 % ==============================================================================
 
-Os dados provêm do conjunto público \textit{Song lyrics from 79 musical genres}~\cite{neisse_vagalume}, raspado do portal brasileiro Vagalume por Anderson Neisse. O repositório é composto por duas tabelas relacionais: \texttt{artists-data.csv} (4.168 artistas, popularidade e lista de gêneros) e \texttt{lyrics-data.csv} (379.931 letras completas originais, preservando acentos, quebras de linha e repetições, além do idioma detectado). As tabelas foram integradas por meio de \textit{inner join} na chave de URL do artista (\texttt{ALink == Link}). Como o Vagalume associa os rótulos de estilo ao artista e não a faixas isoladas, adotamos como gênero principal (\texttt{PrimaryGenre}) o primeiro elemento da lista \texttt{Genres} de cada artista.
+Os dados provêm do conjunto público \textit{Song lyrics from 79 musical genres}, raspado do portal brasileiro Vagalume por Anderson Neisse. O repositório é composto por duas tabelas relacionais: \texttt{artists-data.csv} (4.168 artistas, popularidade e lista de gêneros) e \texttt{lyrics-data.csv} (379.931 letras completas originais, preservando acentos, quebras de linha e repetições, além do idioma detectado). As tabelas foram integradas por meio de \textit{inner join} na chave de URL do artista (\texttt{ALink == Link}). Como o Vagalume associa os rótulos de estilo ao artista e não a faixas isoladas, adotamos como gênero principal (\texttt{PrimaryGenre}) o primeiro elemento da lista \texttt{Genres} de cada artista.
 
 Antes de calcular qualquer métrica informacional, três cuidados metodológicos foram indispensáveis:
 \begin{itemize}
@@ -132,7 +132,7 @@ A Tabela~\ref{tab:funil} resume o funil completo de auditoria e limpeza. Ao fina
 \section{Fundamentos de Teoria da Informação}
 % ==============================================================================
 
-A análise apoia-se em quatro ferramentas conceituais da Teoria da Informação~\cite{cover2006,neves2026}:
+A análise apoia-se em quatro ferramentas conceituais da Teoria da Informação:
 
 \textbf{Surpresa e Entropia de Shannon.} Para uma fonte discreta com distribuição de probabilidade $p(x)$ sobre um vocabulário, a surpresa de observar o símbolo $x$ é $s(x) = -\log_2 p(x)$ (em bits), e a entropia é o valor esperado dessa surpresa:
 \begin{equation}
@@ -156,7 +156,7 @@ de modo que valores maiores de $R_c$ indicam maior redundância capturada pelo c
 \end{equation}
 é o ``pedágio'' em bits extras por palavra pago pelo uso do dicionário errado. Essa medida é \emph{assimétrica}: considerando um vocabulário ilustrativo com $P(\text{MPB}) = (0{,}50;\,0{,}49;\,0{,}01)$ e $Q(\text{Funk}) = (0{,}20;\,0{,}01;\,0{,}79)$ para (\texttt{amor}, \texttt{mar}, \texttt{dj}), obtém-se $D(P\|Q) = 3{,}35$~bits contra $D(Q\|P) = 4{,}66$~bits.
 
-\textbf{Distância Normalizada de Compressão (NCD).} Cilibrasi e Vitányi~\cite{cilibrasi2005} aproximam a distância universal de informação usando compressores reais:
+\textbf{Distância Normalizada de Compressão (NCD).} Cilibrasi e Vitányi aproximam a distância universal de informação usando compressores reais:
 \begin{equation}
   \text{NCD}(x,y) = \frac{C(xy) - \min\big(C(x),C(y)\big)}{\max\big(C(x),C(y)\big)} \in [0,1].
 \end{equation}
@@ -168,7 +168,7 @@ Se $x=y$, o dicionário construído em $x$ reaproveita integralmente a segunda c
 
 \subsection{Pergunta 1: Compressibilidade por Gênero Brasileiro}
 
-Calculamos $R_c$ para todas as 156.210 faixas e analisamos os 13 maiores gêneros em português (que somam mais de 118 mil faixas; Tabela~\ref{tab:p1_generos}). Na base completa, o \textbf{Funk Carioca} lidera em repetitividade com mediana de \textbf{57,3\%}, seguido por \textbf{Pop} (\textbf{54,5\%}) e \textbf{Rap} (\textbf{52,6\%}). Na extremidade oposta aparecem \textbf{MPB} (\textbf{45,8\%}), \textbf{Samba} (\textbf{43,9\%}) e \textbf{Pagode} (\textbf{43,8\%}), uma diferença de \textbf{+13,5 pontos percentuais} entre os extremos (Kruskal-Wallis global $H = 4.774{,}1$, $p < 10^{-100}$).
+Calculamos $R_c$ para todas as 156.210 faixas e analisamos os 13 maiores gêneros em português (que somam 128.604 faixas; Tabela~\ref{tab:p1_generos}). Na base completa, o \textbf{Funk Carioca} lidera em repetitividade com mediana de \textbf{57,3\%}, seguido por \textbf{Pop} (\textbf{54,5\%}) e \textbf{Rap} (\textbf{52,6\%}). Na extremidade oposta aparecem \textbf{MPB} (\textbf{45,8\%}), \textbf{Samba} (\textbf{43,9\%}) e \textbf{Pagode} (\textbf{43,8\%}), uma diferença de \textbf{+13,5 pontos percentuais} entre os extremos (Kruskal-Wallis global $H = 4.774{,}1$, $p < 10^{-100}$).
 
 \begin{table}[htbp]
   \centering
@@ -204,7 +204,7 @@ Calculamos $R_c$ para todas as 156.210 faixas e analisamos os 13 maiores gênero
   \end{tabular}
 \end{table}
 
-Como letras mais longas oferecem um histórico maior na janela do \texttt{zlib} e tendem a apresentar maior $R_c$, realizamos um controle restringindo a análise à mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$; Figura~\ref{fig:p1_tamanho}). A diferença entre os 13 gêneros mantém-se altamente significativa (Kruskal-Wallis $H = 1.904{,}5$, $p < 10^{-100}$): \textbf{Pop} (\textbf{56,1\%}) e \textbf{Funk Carioca} (\textbf{55,7\%}) permanecem no topo, acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%). O achado mais revelador do controle é que o \textbf{Rap cai do 3º para o 10º lugar} (de 52,6\% para 48,3\%), evidenciando que o comprimento longo das letras de Rap explicava grande parte de sua compressibilidade bruta. Ainda assim, a variabilidade intragênero é expressiva: dentro da própria MPB (entre faixas com $\ge 80$ palavras), \textit{Parabéns}, de Caetano Veloso (261 palavras; 1.392~bytes comprimidos para 129~bytes), alcança $R_c = 90{,}7\%$ devido à repetição contínua do refrão, enquanto \textit{Ela}, de Lô Borges (100 palavras; 487~bytes comprimidos para 328~bytes), registra apenas $R_c = 32{,}6\%$ por apresentar narrativa quase sem repetições.
+Como letras mais longas oferecem um histórico maior na janela do \texttt{zlib} e tendem a apresentar maior $R_c$, realizamos um controle restringindo a análise à mesma faixa de comprimento (100 a 250 palavras, $n = 76.553$; Figura~\ref{fig:p1_tamanho}). A diferença entre os 13 gêneros mantém-se altamente significativa (Kruskal-Wallis $H = 1.904{,}5$, $p < 10^{-100}$): \textbf{Pop} (\textbf{56,1\%}) e \textbf{Funk Carioca} (\textbf{55,7\%}) permanecem no topo, acima de MPB (49,5\%), Gospel (49,3\%) e Sertanejo (47,9\%). O achado mais revelador do controle é que o \textbf{Rap cai do 3º para o 10º lugar} (de 52,6\% para 48,3\%), evidenciando que o comprimento longo das letras de Rap explicava grande parte de sua compressibilidade bruta. Ainda assim, a variabilidade intragênero é expressiva: como exemplos contrastantes dentro da própria MPB (entre 100 e 450 palavras, filtrando repetições espúrias de título), \textit{Parabéns}, de Caetano Veloso (261 palavras; 1.392~bytes comprimidos para 129~bytes), alcança $R_c = 90{,}7\%$ devido à repetição contínua do refrão, enquanto \textit{Ela}, de Lô Borges (100 palavras; 487~bytes comprimidos para 328~bytes), registra apenas $R_c = 32{,}6\%$ por apresentar narrativa quase sem repetições.
 
 \begin{figure}[htbp]
   \centering
@@ -271,7 +271,7 @@ A Tabela~\ref{tab:p3_bits} apresenta as medidas de complexidade lexical e de car
 
 Na Figura~\ref{fig:p3_kl}, a matriz de Divergência KL ($|V| = 44.603$, $\alpha = 10^{-4}$) quantifica o custo de codificar o gênero $i$ (linha) usando o dicionário do gênero $j$ (coluna). A diagonal é nula ($0{,}00$), e o maior descompasso ocorre ao codificar \textbf{Funk Carioca} com o dicionário do \textbf{Gospel/Religioso} (\textbf{3,31~bits extras/palavra}; o inverso custa 2,32~bits). Contudo, duas cautelas metodológicas são essenciais na leitura dessa matriz:
 \begin{itemize}
-  \item \textbf{Piso de ruído amostral:} dividir um \textit{mesmo} gênero em duas metades disjuntas de faixas já produz $D(P\|Q)$ entre \textbf{0,57 e 0,98~bit/palavra} devido a palavras raras presentes em apenas uma metade. Portanto, valores nessa faixa --- como $D(\text{Romântico} \| \text{Sertanejo}) = 0{,}70$~bit/palavra --- não devem ser interpretados como proximidade lexical real.
+  \item \textbf{Piso de ruído amostral:} dividir um \textit{mesmo} gênero em duas metades disjuntas de faixas já produz $D(P\|Q)$ entre \textbf{0,57 e 0,98~bit/palavra} devido a palavras raras presentes em apenas uma metade. Portanto, valores nessa faixa --- como $D(\text{Romântico} \| \text{Sertanejo}) = 0{,}70$~bit/palavra, o menor valor fora da diagonal --- situam-se no próprio piso de ruído amostral (indicando alta proximidade lexical), de modo que não devem ser lidos literalmente como 0,70~bit de distância pura nem usados para distinguir diferenças finas abaixo desse patamar.
   \item \textbf{Assimetria e sensibilidade à suavização $\alpha$:} a assimetria $D(\text{Funk}\|\text{MPB}) = \mathbf{2{,}20}$ vs.\ $D(\text{MPB}\|\text{Funk}) = \mathbf{1{,}96}$~bits/palavra é robusta à suavização (mantendo a mesma direção com $\alpha = 1$: 0,64 vs.\ 0,52), sendo explicada por termos fortemente característicos do Funk raros na MPB (\texttt{mc}, \texttt{tá}, \texttt{nois}, \texttt{dj}, \texttt{bonde}, \texttt{senta}, \texttt{bumbum}) e da MPB raros no Funk (\texttt{amor}, \texttt{mar}, \texttt{besta}, \texttt{sertão}, \texttt{samba}, \texttt{viola}, \texttt{tempo}). Já a grande assimetria observada entre Rap e Gospel com $\alpha = 10^{-4}$ ($D(\text{Rap}\|\text{Gospel}) = 2{,}77$ vs.\ $1{,}67$) decorre quase inteiramente de palavras ausentes no dicionário alvo e desaparece sob $\alpha = 1$ (0,65 vs.\ 0,66). Logo, devem-se comparar direções robustas e ordens de grandeza, não o valor exato em bits.
 \end{itemize}
 
@@ -315,30 +315,10 @@ Quatro limitações principais delimitam a interpretação desses achados:
 \begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 % ==============================================================================
 
-\bibitem{cilibrasi2005}
-Cilibrasi, R., \& Vitányi, P.~M.~B. (2005).
-Clustering by compression.
-\textit{IEEE Transactions on Information Theory}, 51(4), 1523--1545.
-
-\bibitem{cover2006}
-Cover, T.~M., \& Thomas, J.~A. (2006).
-\textit{Elements of Information Theory} (2.\textordfeminine{} ed.).
-Hoboken, NJ: John Wiley \& Sons.
-
 \bibitem{morris2017}
 Morris, C. (2017).
 \textit{Are Pop Lyrics Getting More Repetitive?}
 The Pudding. Disponível em: \url{https://pudding.cool/2017/05/song-repetition/}.
-
-\bibitem{neisse_vagalume}
-Neisse, A.
-\textit{Song lyrics from 79 musical genres} (dados raspados de \texttt{vagalume.com.br}).
-Kaggle. Disponível em: \url{https://www.kaggle.com/datasets/neisse/scrapped-lyrics-from-6-genres}.
-
-\bibitem{neves2026}
-Neves, E.~J. (2026).
-\textit{Notas de aula de MAE0552 --- Introdução à Teoria da Informação}.
-Instituto de Matemática e Estatística, Universidade de São Paulo (IME-USP).
 
 \end{thebibliography}
 
